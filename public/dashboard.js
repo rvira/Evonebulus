@@ -94,7 +94,9 @@ function filtered() {
     if (dir && c.direction !== dir) return false;
     if (mag && c.magnitude !== mag) return false;
     if (type && c.type !== type) return false;
-    const d = new Date(c.published || c.created_at).getTime();
+    // Recent = published OR picked up by Home Turf within the window (older stories found today still count).
+    const times = [c.published, c.created_at].map((x) => new Date(x).getTime()).filter((t) => !Number.isNaN(t));
+    const d = times.length ? Math.max(...times) : NaN;
     if (!Number.isNaN(d) && d < cutoff && !c.is_new) return false;
     return true;
   });
