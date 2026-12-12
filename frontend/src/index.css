@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+/* One neutral ramp (ink: night, streetlight, a planning map), three text roles,
+   one accent (sodium streetlight amber), semantic threat/opportunity colors.
+   The 3D scene reads the same values from src/lib/palette.js. */
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-ink-950: #07080d;
+  --color-ink-900: #0b0d14;
+  --color-ink-850: #11141c;
+  --color-ink-800: #1a1e28;
+  --color-ink-50: #eef0f5;
+  --color-ink-300: #a3a9b8;
+  --color-ink-400: #7a8296;
+
+  --color-amber: #e8a33d;
+  --color-threat: #e5484d;
+  --color-opp: #4cc38a;
+  --color-stable: #6ea8fe;
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body { font-family: var(--font-sans); font-size: 14px; line-height: 1.5; }
+  :focus-visible { outline: 2px solid var(--color-amber); outline-offset: 2px; }
+}
+
+/* Hairlines: primary text at 8% */
+@utility hairline { border-color: rgb(238 240 245 / 0.08); }
+@utility panel {
+  background: rgb(17 20 28 / 0.86);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgb(238 240 245 / 0.08);
+  border-radius: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+}
+
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
