@@ -72,3 +72,11 @@ test('router maps rewritten and direct URLs to route names', async () => {
   assert.ok(ROUTES['refresh-business'] && ROUTES['cron/refresh']);
   assert.equal(ROUTES['nope'], undefined);
 });
+
+test('demoUser maps demo flags to the two preset accounts', async () => {
+  const { demoUser } = await import('../lib/auth.js');
+  assert.equal(demoUser(true), 'demo');
+  assert.equal(demoUser('retail'), 'demo-retail');
+  assert.equal(demoUser(undefined), null);
+  assert.equal(demoUser(false), null);
+});
