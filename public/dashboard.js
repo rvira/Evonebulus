@@ -73,7 +73,7 @@ function renderHealth() {
     </div>
     <p class="health-summary">${cite(health.summary || '', health.sources)}</p>
     ${health.top_action && health.top_action.text ? `<button class="do-first" id="doFirst"><b>Do this first:</b> ${esc(health.top_action.text)} →</button>` : ''}
-    <div class="counts">${c.high_threats ?? 0} high threats · ${c.high_opps ?? 0} high opportunities · ${c.total ?? changes.length} events tracked</div>`;
+    <div class="counts">${plural(c.high_threats ?? 0, 'high threat', 'high threats')} · ${plural(c.high_opps ?? 0, 'high opportunity', 'high opportunities')} · ${plural(c.total ?? changes.length, 'event', 'events')} tracked</div>`;
   $('miniRefresh').addEventListener('click', () => refresh('full'));
   const df = $('doFirst');
   if (df) df.addEventListener('click', () => {
@@ -136,7 +136,7 @@ function detailHtml(c) {
       <p><b>What happened:</b> ${cite(c.what_happened || c.summary || '', c.sources)}</p>
       <p><b>Why it matters to you:</b> ${cite(c.rationale || '', c.sources)}</p>
       ${acts ? `<div class="actions-head ${esc(c.direction)}">${isThreat ? 'MITIGATE THE DAMAGE' : 'CAPITALIZE ON IT'}</div><ol class="actions">${acts}</ol>` : ''}
-      ${c.outcome ? `<p class="outcome">${isThreat ? 'Damage limited' : 'Expected upside'}: ${cite(c.outcome, c.sources)}</p>` : ''}
+      ${c.outcome ? `<p class="outcome">${isThreat ? 'Damage limited' : 'Expected upside'}: ${cite(stripOutcomeLabel(c.outcome), c.sources)}</p>` : ''}
       <div class="ev-buttons">
         <button class="btn-primary" data-act="dig">Dig deeper: research a full plan</button>
         <form class="ask" data-act="ask"><input placeholder="Ask about this event…" name="q"><button type="submit">Ask</button></form>
@@ -197,7 +197,7 @@ function renderBrief(brief, sources) {
     <h4>What changed</h4><p>${cite(brief.what_changed || '', sources)} <span class="muted small">(confidence ${esc(brief.confidence || 'n/a')})</span></p>
     <h4>Likely impact</h4><p>${cite(brief.impact || '', sources)}${brief.direction ? ` <span class="muted small">(${esc(brief.direction)} · ${esc(brief.magnitude || '')})</span>` : ''}</p>
     ${acts ? `<h4 style="color:${isThreat ? 'var(--threat)' : 'var(--opp)'}">${isThreat ? 'Mitigate the damage' : 'Capitalize on it'}</h4><ol class="actions">${acts}</ol>` : ''}
-    ${brief.outcome ? `<p class="outcome">${isThreat ? 'Damage limited' : 'Expected upside'}: ${cite(brief.outcome, sources)}</p>` : ''}
+    ${brief.outcome ? `<p class="outcome">${isThreat ? 'Damage limited' : 'Expected upside'}: ${cite(stripOutcomeLabel(brief.outcome), sources)}</p>` : ''}
     ${brief.social_post ? `<h4>Ready-to-post copy</h4><div class="social">${esc(brief.social_post)}</div>` : ''}
     ${sources && sources.length ? `<h4>Sources</h4>${renderSources(sources)}` : ''}
   </div>`;
@@ -328,3 +328,7 @@ else {
   await loadAll();
   if (document.visibilityState === 'visible') startAuto();
 }
+
+// Helpers: the page adds the 'Damage limited' / 'Expected upside' label itself, so drop it if the text repeats it.
+function stripOutcomeLabel(t) { return String(t || '').replace(/^\s*(damage limited|expected upside)\s*:\s*/i, ''); }
+function plural(n, one, many) { return `${n} ${n === 1 ? one : many}`; }
