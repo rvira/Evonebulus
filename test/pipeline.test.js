@@ -97,7 +97,7 @@ test('summarize describes new changes', () => {
 });
 
 test('refreshBusiness: light mode skips Claude when nothing new, and classifies when new', async () => {
-  store.resetMemory(store.loadSeed());
+  store.resetMemory(new Map([['user:demo', store.loadSeed().get('user:demo')]]));
   let claudeCalls = 0;
   const call = async () => { claudeCalls++; return { content: [{ type: 'tool_use', name: 'submit_assessment', input: { changes: [{ item: 1, type: 'local_event', headline: 'Market', direction: 'opportunity', magnitude: 'high', confidence: 'high', rationale: 'r', what_happened: 'w', actions: [], outcome: 'o' }], health: { status: 'strong', summary: 's', top_action: { text: 't', ref: 'item:1' } } } }] }; };
   const r0 = await refreshBusiness('demo', 'auto', { deps: { search: async () => [], call } });
