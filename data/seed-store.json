@@ -1,0 +1,16 @@
+{
+  "user:demo": {
+    "username": "demo",
+    "business": {
+      "name": "Kéan Coffee",
+      "city": "Tustin",
+      "type": "restaurant",
+      "category": "coffee",
+      "address": "13681 Newport Ave, Tustin, CA 92780",
+      "rating": "",
+      "source_url": "",
+      "website": "",
+      "chains": ["Starbucks", "Dutch Bros", "Philz Coffee"]
+    }
+  }
+}
