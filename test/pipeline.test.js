@@ -145,3 +145,16 @@ test('tavily_extract only accepts URLs from earlier results', async () => {
   assert.match((await tavilyExtract.handler({ urls: ['https://evil'] }, ctx)).error, /earlier/);
   assert.match((await tavilyExtract.handler({}, ctx)).error, /required/);
 });
+
+test('refreshKB falls back to raw search entries when Claude fails', async () => {
+  const { refreshKB, rawKbEntries } = await import('../lib/refresh.js');
+  store.resetMemory(new Map());
+  const search = async (q) => [{ url: `https://x/${encodeURIComponent(q.query)}`, title: 'T', content: '# Heading  text' }];
+  const errs = [];
+  await refreshKB({ perBusiness: false, deps: { search, call: async () => { throw new Error('401'); } }, onEvent: (e) => e.type === 'error' && errs.push(e) });
+  const kb = await store.get('kb:retail');
+  assert.ok(kb.entries.length > 0 && kb.entries.every((e) => e.raw && e.industry === 'retail'));
+  assert.equal(kb.entries[0].summary, 'Heading text');
+  assert.ok(errs.some((e) => /raw search results/.test(e.message)));
+  assert.deepEqual(rawKbEntries([{ title: 'no url' }, null], 'retail'), []);
+});
