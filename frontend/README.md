@@ -1,0 +1,82 @@
+# Home Turf 3D
+
+The Home Turf dashboard as a night map. Your shop sits at the center. Each event from "What's happening" is a beacon around it: red for a threat, green for an opportunity. Taller beacons closer to the shop are higher priority. The 2D panels (health, event list, event detail, Dig deeper) work the same as on `/dashboard` and use the same `/api/*` endpoints.
+
+The data has no coordinates, so the map is a priority diagram, not a street map. The map key says this on screen.
+
+## Run
+
+```bash
+# terminal 1, repo root (feat/home-turf-core): the API on :3000
+node --env-file=.env dev-server.js
+
+# terminal 2, this folder
+npm install --legacy-peer-deps   # see Versions
+npm run dev            # http://localhost:5173/turf/  (proxies /api to :3000)
+npm run dev -- --open /turf/?sample   # layout preview with labeled sample data, no API needed
+npm test               # layout unit tests
+npm run build          # writes ../public/turf, which Vercel already serves at /turf
+```
+
+Leva (the debug GUI) opens in dev. In production, add `#debug` to the URL.
+
+## Structure
+
+```
+frontend/
+├─ index.html
+├─ vite.config.js           base /turf/, /api proxy, build → ../public/turf
+├─ public/models/           put .glb files here for gltfjsx
+└─ src/
+   ├─ main.jsx
+   ├─ App.jsx               two layers: <Stage/> (3D, lazy) under <Overlay/> (2D)
+   ├─ index.css             Tailwind v4 theme: ink ramp, amber accent, threat/opp
+   ├─ state/
+   │  ├─ useTurfStore.js    zustand: the ONLY bridge between 2D and 3D
+   │  └─ sample.js          labeled fixture for ?sample
+   ├─ lib/                  plain JS, no three.js, no React
+   │  ├─ api.js             fetch + NDJSON stream client for the existing API
+   │  ├─ layout.js          events → pin positions, city blocks, streetlights
+   │  ├─ layout.test.js
+   │  └─ palette.js         colors and labels shared by both layers
+   ├─ hooks/                useAutoRefresh (5 min, visible tab), useWebGL, useReducedMotion
+   ├─ canvas/               3D only. Reads the store; never fetches
+   │  ├─ Stage.jsx          <Canvas>, Environment, lights, fog, Leva, OrbitControls
+   │  ├─ Effects.jsx        Bloom + Vignette
+   │  ├─ CameraRig.jsx      eases the orbit target to the selected pin
+   │  ├─ ViewOffset.jsx     centers the map in the space the panels leave free
+   │  ├─ world/             Ground, City, HomeShop, useInstances
+   │  ├─ pins/              EventPins (primary component), PinCard (<Html>), PhysicsPins, pinIndex
+   │  └─ models/            gltfjsx output goes here
+   └─ ui/                   2D only (Tailwind). Reads and writes the store; never imports three
+      ├─ Overlay.jsx  TopBar  HealthPanel  EventList  EventDetail  MapKey  Gate  Cite
+```
+
+The rule that keeps it modular: `canvas/` never imports from `ui/`, `ui/` never imports from `canvas/` or `three`, and both talk only through `useTurfStore`. Hover a row and its pin lights up; click a pin and its row and detail panel open. Neither side knows the other exists.
+
+## Performance
+
+- **Draw calls stay flat as events grow.** Roads, buildings, streetlights and each pin size are one `InstancedMesh` each. The whole scene is about 12 draw calls whether there are 5 events or 50.
+- **Geometry and materials are created once.** `useMemo` for every geometry, material and color, disposed on unmount. Instance matrices are written once in `useLayoutEffect`, not per frame.
+- **The loop sleeps.** The canvas runs `frameloop="always"` only while pins drop. When every rapier body sleeps, physics pauses and the canvas switches to `frameloop="demand"`, so it renders only on orbit, hover or data change. This matters because the dashboard stays open for hours with a 5-minute auto-refresh.
+- **Lazy loading in three steps.** The 2D overlay loads first (78 kB gz). The scene follows as a separate chunk (about 380 kB gz). Physics is a third chunk (about 850 kB gz, rapier's WASM is inlined) and the pins drop in once it arrives.
+- **Bloom is selective.** Only materials with `toneMapped={false}` and color above 1.0 cross the threshold. That means pins, streetlights, the storefront and the turf ring. No depth of field: it costs a full-resolution blur and makes labels harder to read.
+- **Light without a download.** `<Environment frames={1}>` is built from three `Lightformer`s and rendered once. No HDR file.
+- **Few DOM labels.** At most three `<Html>` labels exist at once (shop, hovered, selected).
+- **Adaptive.** `PerformanceMonitor` drops the DPR to 1 on weak GPUs. `AdaptiveDpr` lowers it while orbiting. Without WebGL2, the app is the 2D dashboard.
+- **Reduced motion.** Pins start on the ground and the camera jumps instead of easing.
+
+## Models (gltfjsx)
+
+```bash
+npx gltfjsx public/models/shop.glb --transform -o src/canvas/models/Shop.jsx
+npx gltfjsx public/models/building.glb --transform --instanceall -o src/canvas/models/Building.jsx
+```
+
+The swap points are marked in `world/HomeShop.jsx` and `world/City.jsx`. Keep buildings instanced: pass the model's geometry to the existing `instancedMesh`.
+
+## Versions
+
+`@react-three/fiber` is pinned to `9.7.0`. In 9.8.0 to 9.8.2, drei's `<Html>` mounts its container but never renders its children (tested with React 19.0, 19.1, 19.2 and 19.3). 9.7.0 and earlier work. Recheck when a newer R3F ships.
+
+r3f 9.7.0 lists Expo packages as optional peers, and npm 10 fails to resolve them against React 19.3. Install with `npm install --legacy-peer-deps` for that reason (or add `legacy-peer-deps=true` to a `.npmrc` here). `postprocessing` is listed as a direct dependency because that flag skips peer installs.
