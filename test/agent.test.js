@@ -72,3 +72,13 @@ test('runAgent turns tool errors and unknown tools into error results', async ()
 test('runAgent propagates model API failures', async () => {
   await assert.rejects(runAgent({ system: 's', userMsg: 'u', tools: [], finalTool, call: async () => { throw new Error('API down'); } }), /API down/);
 });
+
+test('callClaude turns a 401 into a clear ConfigError', async () => {
+  const { callClaude } = await import('../lib/claude.js');
+  const realFetch = globalThis.fetch;
+  process.env.ANTHROPIC_API_KEY = 'bad';
+  globalThis.fetch = async () => new Response('{"error":{"message":"invalid x-api-key"}}', { status: 401 });
+  try {
+    await assert.rejects(callClaude({ messages: [] }), (e) => e.name === 'ConfigError' && /401/.test(e.message));
+  } finally { globalThis.fetch = realFetch; delete process.env.ANTHROPIC_API_KEY; }
+});
