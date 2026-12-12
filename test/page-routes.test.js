@@ -24,6 +24,9 @@ test('home, admin, and legacy map and login routes serve the intended pages', as
     once(child.stdout, 'data'),
     once(child, 'exit').then(([code]) => { throw new Error(`Server exited: ${code}`); }),
   ]);
+  const rootRedirect = await fetch(`http://127.0.0.1:${port}/`, { redirect: 'manual' });
+  assert.equal(rootRedirect.status, 307);
+  assert.equal(rootRedirect.headers.get('location'), '/turf/');
   for (const [path, expected] of [['/', 'map home'], ['/turf/', 'map home'], ['/admin', 'admin login'], ['/login', 'admin login']]) {
     const response = await fetch(`http://127.0.0.1:${port}${path}`);
     assert.equal(response.status, 200, path);

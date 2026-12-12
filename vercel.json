@@ -5,6 +5,7 @@
   "outputDirectory": "public",
   "cleanUrls": true,
   "redirects": [
+    { "source": "/", "destination": "/turf/", "permanent": false },
     { "source": "/login", "destination": "/admin", "permanent": true }
   ],
   "rewrites": [
