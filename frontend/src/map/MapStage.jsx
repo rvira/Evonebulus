@@ -2,82 +2,219 @@ import { useEffect, useMemo, useRef } from 'react';
 import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { MapLibreOverlay } from '@deck.gl/maplibre';
-import { ScatterplotLayer, TextLayer } from '@deck.gl/layers';
+import { TextLayer } from '@deck.gl/layers';
+// The geo-layers entry also pulls in @deck.gl/mesh-layers, which is not installed; TripsLayer alone does not need it.
+import TripsLayer from '../../node_modules/@deck.gl/geo-layers/dist/trips-layer/trips-layer.js';
 import { useTurfStore } from '../state/useTurfStore.js';
+import { useReducedMotion } from '../hooks/useReducedMotion.js';
 import { layoutPins } from '../lib/layout.js';
+import { assignScores, spreadPoints } from '../lib/mapGeo.js';
 import { PALETTE } from '../lib/palette.js';
-import { loadMapStyle } from './style.ts';
+import { BUILDING_LAYER_ID, loadMapStyle } from './style.ts';
+import { buildRoadTrips, loopTrips, whenMapIdle } from './roadTrips.js';
 
 const CENTER = [-117.84, 33.683];
-const METERS_PER_UNIT = 90; // schematic scene unit -> meters
+const METERS_PER_UNIT = 150; // schematic scene unit -> meters
+const MIN_GAP_M = 760;       // events never closer than this
+const SHOP_GAP_M = 420;      // and never closer than this to the shop
 const M_PER_DEG = 111320;
-const LEFT = 396;
-
-const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-const hash = (str) => {
-  let h = 2166136261;
-  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
-  return (h >>> 0) / 4294967295;
+const SRC = 'turf-events';
+const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
+const TRIP_TIME_SCALE = 30;
+const ADDITIVE = {
+  blend: true, blendColorOperation: 'add', blendColorSrcFactor: 'src-alpha', blendColorDstFactor: 'one',
+  blendAlphaOperation: 'add', blendAlphaSrcFactor: 'one', blendAlphaDstFactor: 'one-minus-src-alpha', depthWriteEnabled: false,
 };
+
+// circle-radius is in pixels; convert meters with an exponential zoom ramp so regions keep their ground size.
+const PX_PER_M_Z0 = 1 / (156543.03392 * Math.cos((CENTER[1] * Math.PI) / 180));
+const radius = (k) => ['interpolate', ['exponential', 2], ['zoom'],
+  10, ['*', ['get', 'r'], k * PX_PER_M_Z0 * 2 ** 10],
+  20, ['*', ['get', 'r'], k * PX_PER_M_Z0 * 2 ** 20]];
+const byScore = (lo, span) => ['+', lo, ['*', span, ['get', 'score']]];
+const NONE = 'rgba(0,0,0,0)';
+
+const regionLayers = (beforeId) => [
+  // soft outer haze
+  { id: 'evt-halo', paint: { 'circle-radius': radius(1.7), 'circle-color': ['get', 'color'], 'circle-blur': 1, 'circle-opacity': byScore(0.06, 0.2) } },
+  // bright center fading outward
+  { id: 'evt-core', paint: { 'circle-radius': radius(1), 'circle-color': ['get', 'color'], 'circle-blur': 0.9, 'circle-opacity': byScore(0.25, 0.5) } },
+  // thin outline ring
+  { id: 'evt-ring', paint: { 'circle-radius': radius(1), 'circle-color': NONE, 'circle-stroke-color': ['get', 'color'], 'circle-stroke-width': 1.2, 'circle-stroke-opacity': byScore(0.35, 0.5) } },
+  // expanding ripple, animated from the render loop
+  { id: 'evt-pulse', paint: { 'circle-radius': radius(1), 'circle-color': NONE, 'circle-stroke-color': ['get', 'color'], 'circle-stroke-width': 1, 'circle-stroke-opacity': 0 } },
+  // hover / selected
+  { id: 'evt-hi', filter: ['in', ['get', 'id'], ['literal', []]], paint: { 'circle-radius': radius(1.08), 'circle-color': 'rgba(255,255,255,0.10)', 'circle-blur': 0.3, 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 2.2, 'circle-stroke-opacity': 0.95 } },
+].map((l) => ({ type: 'circle', source: SRC, layout: {}, ...l, paint: { 'circle-pitch-alignment': 'map', 'circle-pitch-scale': 'map', ...l.paint }, beforeId }));
+
+function addRegions(map, data) {
+  if (map.getSource(SRC)) return;
+  map.addSource(SRC, { type: 'geojson', data });
+  const beforeId = map.getLayer(BUILDING_LAYER_ID) ? BUILDING_LAYER_ID : undefined; // buildings stand above the regions
+  for (const { beforeId: b, ...l } of regionLayers(beforeId)) map.addLayer(l, b);
+}
 
 export default function MapStage() {
   const el = useRef(null);
   const mapRef = useRef(null);
-  const overlayRef = useRef(null);
+  const live = useRef({ points: [], hoveredId: null, selectedId: null, reduced: false });
   const changes = useTurfStore((s) => s.changes);
   const hoveredId = useTurfStore((s) => s.hoveredId);
   const selectedId = useTurfStore((s) => s.selectedId);
-  const select = useTurfStore((s) => s.select);
-  const hover = useTurfStore((s) => s.hover);
+  const reduced = useReducedMotion();
 
-  const points = useMemo(() => layoutPins(changes).map((p) => {
-    const dx = p.position[0] * METERS_PER_UNIT, dy = -p.position[2] * METERS_PER_UNIT; // z+ is south
-    const lng = CENTER[0] + dx / (M_PER_DEG * Math.cos((CENTER[1] * Math.PI) / 180));
-    const lat = CENTER[1] + dy / M_PER_DEG;
-    return { id: p.id, position: [lng, lat], score: 0.3 + 0.69 * hash(`score:${p.id}`), color: hex(p.direction === 'threat' ? PALETTE.threat : PALETTE.opportunity) };
-  }), [changes]);
+  const points = useMemo(() => {
+    const pins = layoutPins(changes);
+    const scores = assignScores(changes);
+    const meters = spreadPoints(pins.map((p) => [p.position[0] * METERS_PER_UNIT, -p.position[2] * METERS_PER_UNIT]), MIN_GAP_M, SHOP_GAP_M); // z+ is south
+    return pins.map((p, i) => {
+      const score = scores.get(p.id);
+      return {
+        id: p.id, score, r: 150 + 280 * score,
+        color: p.direction === 'threat' ? PALETTE.threat : PALETTE.opportunity,
+        position: [CENTER[0] + meters[i][0] / (M_PER_DEG * Math.cos((CENTER[1] * Math.PI) / 180)), CENTER[1] + meters[i][1] / M_PER_DEG],
+      };
+    });
+  }, [changes]);
+
+  live.current.points = points;
+  live.current.hoveredId = hoveredId;
+  live.current.selectedId = selectedId;
+  live.current.reduced = reduced;
+
+  const collection = (pts) => ({
+    type: 'FeatureCollection',
+    features: pts.map((p) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: p.position }, properties: { id: p.id, color: p.color, score: p.score, r: p.r } })),
+  });
 
   useEffect(() => {
-    const map = new maplibregl.Map({ container: el.current, center: CENTER, zoom: 14.1, pitch: 60, bearing: -35, style: { version: 8, sources: {}, layers: [] }, attributionControl: { compact: true } });
+    const map = new maplibregl.Map({ container: el.current, center: CENTER, zoom: 13.8, pitch: 60, bearing: -35, style: { version: 8, sources: {}, layers: [] }, attributionControl: { compact: true } });
     mapRef.current = map;
-    const overlay = new MapLibreOverlay({ interleaved: false, layers: [] });
-    overlayRef.current = overlay;
-    map.addControl(overlay);
+    const state = live.current;
+    const scene = { sets: [], reveal: 0, nextId: 0, token: 0, time: 0 };
+    let overlay = null, raf = 0, last = 0, labelKey = '', labelData = [], timer = 0, alive = true;
+    const { select, hover } = useTurfStore.getState();
+
     const shop = document.createElement('div');
     shop.textContent = 'Your shop';
-    shop.style.cssText = 'padding:2px 8px;border-radius:9px;background:#e8a33d;color:#111;font:600 11px sans-serif;box-shadow:0 0 14px #e8a33d';
+    shop.style.cssText = `padding:2px 8px;border-radius:9px;background:#e8a33d;color:#111;font:600 11px ${FONT};box-shadow:0 0 14px #e8a33d`;
     new maplibregl.Marker({ element: shop }).setLngLat(CENTER).addTo(map);
+
+    // Road light trails: rebuilt for the current view, old and new sets cross-fade.
+    const refreshTraffic = async (attempt = 0) => {
+      const token = ++scene.token;
+      await whenMapIdle(map, scene.sets.length ? 3000 : 6000);
+      if (!alive || token !== scene.token || map.isMoving()) return;
+      const road = buildRoadTrips(map);
+      if (!road) { if (attempt < 10) timer = window.setTimeout(() => refreshTraffic(attempt + 1), 2000); return; }
+      for (const s of scene.sets) s.target = 0;
+      scene.sets.push({ id: scene.nextId++, trips: loopTrips(road), alpha: 0, target: 1 });
+    };
+
+    const frame = (now) => {
+      raf = requestAnimationFrame(frame);
+      if (now - last < 33) return; // ~30 fps
+      const dt = Math.min((now - last) / 1000, 0.1);
+      last = now;
+      if (!overlay) return;
+      scene.time += dt;
+      scene.reveal = Math.min(1, scene.reveal + dt / 2.4);
+      for (const s of scene.sets) s.alpha += Math.sign(s.target - s.alpha) * Math.min(Math.abs(s.target - s.alpha), dt / 0.9);
+      scene.sets = scene.sets.filter((s) => s.target > 0 || s.alpha > 0);
+
+      // ripple
+      if (map.getLayer('evt-pulse')) {
+        const p = state.reduced ? 0 : (now / 3200) % 1;
+        const grow = 1 + 0.9 * (1 - (1 - p) ** 2);
+        map.setPaintProperty('evt-pulse', 'circle-radius', radius(grow));
+        map.setPaintProperty('evt-pulse', 'circle-stroke-opacity', ['*', state.reduced ? 0 : 0.55 * (1 - p), ['get', 'score']]);
+      }
+
+      // labels: highlighted ones last so they draw on top
+      const key = `${state.hoveredId}|${state.selectedId}|${state.points.map((q) => q.id + q.score).join()}`;
+      if (key !== labelKey) {
+        labelKey = key;
+        const hot = (d) => d.id === state.selectedId || d.id === state.hoveredId;
+        labelData = state.points.map((d) => ({ ...d, hot: hot(d) })).sort((a, b) => a.hot - b.hot);
+      }
+      const before = map.getLayer(BUILDING_LAYER_ID) ? BUILDING_LAYER_ID : undefined;
+      overlay.setProps({
+        layers: [
+          ...scene.sets.map((s) => new TripsLayer({
+            id: `traffic-${s.id}`, data: s.trips.data, beforeId: before,
+            getPath: (d) => d.path, getTimestamps: (d) => d.timestamps,
+            getColor: [92, 158, 190, 150], widthUnits: 'meters', getWidth: 10, widthMinPixels: 1.4, widthMaxPixels: 4,
+            capRounded: true, jointRounded: true, trailLength: 140,
+            currentTime: s.trips.loop + ((scene.time * TRIP_TIME_SCALE) % s.trips.loop),
+            opacity: 0.55 * scene.reveal * s.alpha, parameters: ADDITIVE,
+          })),
+          new TextLayer({
+            id: 'scores', data: labelData, getPosition: (d) => d.position, getText: (d) => d.score.toFixed(2),
+            characterSet: '0123456789.', fontFamily: FONT, fontWeight: 600,
+            getSize: (d) => (d.hot ? 16 : 12), getColor: (d) => (d.hot ? [14, 18, 28, 255] : [255, 255, 255, 255]),
+            background: true, getBackgroundColor: (d) => (d.hot ? [255, 255, 255, 250] : [8, 12, 20, 215]),
+            backgroundPadding: [6, 3, 6, 3], getBorderColor: [255, 255, 255, 60], getBorderWidth: (d) => (d.hot ? 0 : 1),
+            getTextAnchor: 'middle', getAlignmentBaseline: 'center', pickable: false,
+            parameters: { depthCompare: 'always' },
+            updateTriggers: { getSize: [labelKey], getColor: [labelKey], getBackgroundColor: [labelKey], getBorderWidth: [labelKey] },
+          }),
+        ],
+      });
+    };
+
+    map.on('style.load', () => {
+      if (!alive || !map.getStyle().layers.length) return; // skip the empty placeholder style
+      if (overlay) return;
+      addRegions(map, collection(state.points));
+      overlay = new MapLibreOverlay({ interleaved: true, layers: [] });
+      map.addControl(overlay);
+      map.on('mousemove', 'evt-core', (e) => { map.getCanvas().style.cursor = 'pointer'; hover(e.features[0]?.properties.id ?? null); });
+      map.on('mouseleave', 'evt-core', () => { map.getCanvas().style.cursor = ''; hover(null); });
+      map.on('click', 'evt-core', (e) => { const id = e.features[0]?.properties.id; if (id) select(id); });
+      map.on('movestart', () => { window.clearTimeout(timer); scene.token++; });
+      map.on('moveend', () => { window.clearTimeout(timer); timer = window.setTimeout(() => refreshTraffic(), 450); });
+      refreshTraffic();
+      raf = requestAnimationFrame(frame);
+    });
     const ac = new AbortController();
     loadMapStyle(ac.signal).then(({ style }) => map.setStyle(style)).catch(() => {});
-    const pad = () => ({ left: window.innerWidth >= 768 ? LEFT : 0, top: 0, right: 0, bottom: 0 });
-    map.jumpTo({ padding: pad() });
-    return () => { ac.abort(); map.remove(); mapRef.current = null; };
+
+    return () => { alive = false; ac.abort(); cancelAnimationFrame(raf); window.clearTimeout(timer); map.remove(); mapRef.current = null; };
   }, []);
 
+  // events -> map source
+  useEffect(() => { mapRef.current?.getSource(SRC)?.setData(collection(points)); }, [points]);
+
+  // hover / selection -> highlight ring
   useEffect(() => {
-    overlayRef.current?.setProps({
-      getCursor: ({ isHovering }) => (isHovering ? 'pointer' : 'grab'),
-      layers: [
-        new ScatterplotLayer({
-          id: 'events', data: points, pickable: true, radiusUnits: 'meters',
-          getPosition: (d) => d.position,
-          getRadius: (d) => (30 + 150 * d.score) * (d.id === selectedId || d.id === hoveredId ? 1.35 : 1),
-          getFillColor: (d) => [...d.color.map((c) => Math.round(c * (0.45 + 0.55 * d.score))), Math.round(120 + 135 * d.score)],
-          stroked: true, lineWidthUnits: 'pixels',
-          getLineWidth: (d) => (d.id === selectedId ? 4 : d.id === hoveredId ? 3 : 1),
-          getLineColor: (d) => (d.id === selectedId || d.id === hoveredId ? [255, 255, 255, 255] : [...d.color, 200]),
-          updateTriggers: { getRadius: [selectedId, hoveredId], getLineWidth: [selectedId, hoveredId], getLineColor: [selectedId, hoveredId] },
-          onHover: (i) => hover(i.object ? i.object.id : null),
-          onClick: (i) => i.object && select(i.object.id),
-        }),
-        new TextLayer({
-          id: 'scores', data: points, getPosition: (d) => d.position, getText: (d) => d.score.toFixed(2),
-          getSize: 14, getColor: [255, 255, 255, 255], getPixelOffset: [0, -22], fontWeight: 700,
-          outlineWidth: 3, outlineColor: [0, 0, 0, 220], fontSettings: { sdf: true },
-        }),
-      ],
+    const map = mapRef.current;
+    if (map?.getLayer('evt-hi')) map.setFilter('evt-hi', ['in', ['get', 'id'], ['literal', [hoveredId, selectedId].filter(Boolean)]]);
+  }, [hoveredId, selectedId, points]);
+
+  // keep the focus area clear of the UI panels, measured from the real DOM
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return undefined;
+    const apply = (duration) => {
+      const rect = (name) => document.querySelector(`[data-panel="${name}"]`)?.getBoundingClientRect();
+      const l = rect('left'), r = rect('right');
+      const w = window.innerWidth, h = window.innerHeight;
+      map.easeTo({ padding: {
+        left: w >= 768 && l ? Math.round(l.right + 8) : 0,
+        right: w >= 1024 && r ? Math.round(w - r.left + 8) : 0,
+        top: 0,
+        bottom: w < 1024 && r ? Math.round(h - r.top + 8) : 0,
+      }, duration });
+    };
+    let ro;
+    const id = requestAnimationFrame(() => {
+      apply(0);
+      ro = new ResizeObserver(() => apply(200));
+      document.querySelectorAll('[data-panel]').forEach((n) => ro.observe(n));
+      ro.observe(document.documentElement);
     });
-  }, [points, hoveredId, selectedId, select, hover]);
+    return () => { cancelAnimationFrame(id); ro?.disconnect(); };
+  }, [selectedId]);
 
   useEffect(() => {
     const p = points.find((x) => x.id === selectedId);
