@@ -1,4 +1,4 @@
-// Tiny local runner: serves public/ with clean URLs and mounts api/* handlers. No deps.
+// Tiny local runner: serves public/ with clean URLs and routes /api/* through api/router.js (same as Vercel). No deps.
 // Usage: node --env-file=.env dev-server.js
 import http from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
@@ -15,12 +15,8 @@ const server = http.createServer(async (req, res) => {
   const { pathname } = new URL(req.url, `http://localhost:${PORT}`);
   try {
     if (pathname.startsWith('/api/')) {
-      const rel = normalize(pathname.slice(1)).replace(/\\/g, '/');
-      if (rel.includes('..')) { res.statusCode = 400; return res.end('bad path'); }
-      const file = join(ROOT, rel + '.js');
-      if (!(await exists(file))) { res.statusCode = 404; res.setHeader('Content-Type', 'application/json'); return res.end('{"error":"Not found"}'); }
-      const mod = await import(pathToFileURL(file).href);
-      return await mod.default(req, res);
+      const { default: router } = await import(pathToFileURL(join(ROOT, 'api', 'router.js')).href);
+      return await router(req, res);
     }
     let rel = pathname === '/' || pathname === '/login' ? '/index.html' : pathname;
     if (!extname(rel)) rel += '.html';

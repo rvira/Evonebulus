@@ -62,3 +62,13 @@ test('store memory fallback: seed demo user, set/get/list are isolated copies', 
   assert.equal(await store.incrBy('cnt', 2), 2);
   assert.equal(await store.incrBy('cnt', 3), 5);
 });
+
+test('router maps rewritten and direct URLs to route names', async () => {
+  const { routeName, ROUTES } = await import('../api/router.js');
+  assert.equal(routeName('/api/router?path=kb/refresh'), 'kb/refresh');
+  assert.equal(routeName('/api/me?visit=1'), 'me');
+  assert.equal(routeName('/api/cron/refresh'), 'cron/refresh');
+  assert.equal(routeName('/api/router?path=refresh-business&mode=auto'), 'refresh-business');
+  assert.ok(ROUTES['refresh-business'] && ROUTES['cron/refresh']);
+  assert.equal(ROUTES['nope'], undefined);
+});
