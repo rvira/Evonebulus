@@ -7,7 +7,8 @@ import Gate from './ui/Gate.jsx';
 
 // The 3D stack (three, R3F, drei, rapier WASM, postprocessing) is a separate lazy chunk.
 // The 2D overlay renders and becomes usable first; the city fades in behind it.
-const Stage = lazy(() => import('./canvas/Stage.jsx'));
+const diorama = typeof location !== 'undefined' && new URLSearchParams(location.search).has('diorama');
+const Stage = lazy(() => (diorama ? import('./canvas/Stage.jsx') : import('./map/MapStage.jsx')));
 
 export default function App() {
   const status = useTurfStore((s) => s.status);
