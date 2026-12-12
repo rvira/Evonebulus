@@ -53,5 +53,431 @@
       }
     ],
     "updated_at": "2026-12-12T19:30:00Z"
-  }
+  },
+  "plan:demo": {
+    "plan": {
+      "headline": "Win on freshness and a room people want to stay in: Kéan outlasted a Starbucks at this very spot [10] and has 1,768 Yelp reviews [13], while two Tustin Starbucks rate 3.0 and 3.2 on Yelp [7][8].",
+      "scorecard": [
+        {
+          "metric": "Customer base: demographics",
+          "value": "77,843 residents (2025 est.) [2]; median household income $112,503 [3]",
+          "trend": "down",
+          "confidence": "high",
+          "available": true,
+          "sources": [
+            2,
+            3
+          ]
+        },
+        {
+          "metric": "Customer base: population movement",
+          "value": "Population -1.4% from 2020 to 2024 [1], but a 338-unit housing complex is under construction at Tustin Legacy [4]",
+          "trend": "flat",
+          "confidence": "med",
+          "available": true,
+          "sources": [
+            1,
+            4
+          ]
+        },
+        {
+          "metric": "Competitor activity",
+          "value": "Da Vien Coffee opened on Newport Ave on Nov 21 [14]; Dutch Bros opening at 1819 N. Tustin Ave, Santa Ana [16]",
+          "trend": "up",
+          "confidence": "med",
+          "available": true,
+          "sources": [
+            14,
+            16
+          ]
+        },
+        {
+          "metric": "Chain proximity",
+          "value": "Starbucks on the same street at 13270 Newport Ave [6] and 15071 Newport Ave [5]; also 3089 Edinger Ave [7]. Exact distances not computed.",
+          "trend": "unknown",
+          "confidence": "med",
+          "available": true,
+          "sources": [
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "metric": "Local buzz & trends",
+          "value": "Reddit search returned no Tustin coffee threads. A 2026 guide names Kéan as a Newport Ave anchor [21]; a nearby rival is drawing buzz for egg, ube and matcha-foam coffee [15].",
+          "trend": "unknown",
+          "confidence": "low",
+          "available": true,
+          "sources": [
+            21,
+            15
+          ]
+        },
+        {
+          "metric": "Review momentum",
+          "value": "Kéan: 1,768 Yelp reviews [13]. Starbucks Edinger Ave: Yelp 3.0 (34 reviews) [7]; Albertsons kiosk: Yelp 3.2 (11) [8]",
+          "trend": "unknown",
+          "confidence": "med",
+          "available": true,
+          "sources": [
+            13,
+            7,
+            8
+          ]
+        },
+        {
+          "metric": "Foot-traffic drivers",
+          "value": "The District Farmers Market every Sunday 9 am to 1 pm [17]; Patchwork Show holiday fair in Old Town Tustin [18]",
+          "trend": "up",
+          "confidence": "med",
+          "available": true,
+          "sources": [
+            17,
+            18
+          ]
+        }
+      ],
+      "chains": [
+        {
+          "name": "Starbucks",
+          "location": "13270 Newport Ave and 15071 Newport Ave, Tustin (same street)",
+          "positioning": "Speed, drive-thru, mobile ordering and rewards [5][6][9]",
+          "sources": [
+            5,
+            6,
+            9
+          ]
+        },
+        {
+          "name": "Starbucks (kiosk)",
+          "location": "Inside Albertsons, Tustin",
+          "positioning": "Convenience stop for grocery shoppers [8]",
+          "sources": [
+            8
+          ]
+        },
+        {
+          "name": "Dutch Bros",
+          "location": "1819 N. Tustin Ave, Santa Ana (opening)",
+          "positioning": "Fast-growing drive-through chain [16]",
+          "sources": [
+            16
+          ]
+        }
+      ],
+      "weaknesses": [
+        {
+          "theme": "Middling ratings at nearby locations",
+          "detail": "Starbucks at 3089 Edinger Ave rates 3.0 on Yelp (34 reviews) [7]; the Albertsons kiosk rates 3.2 (11) [8].",
+          "sources": [
+            7,
+            8
+          ]
+        },
+        {
+          "theme": "Value",
+          "detail": "Tripadvisor reviewers score the 15071 Newport Ave Starbucks 3.5 on value, its lowest category [9]. Evidence is thin (10 reviews).",
+          "sources": [
+            9
+          ]
+        },
+        {
+          "theme": "Track record at this site",
+          "detail": "A reviewer notes Starbucks closed an \"underperforming\" location here, and Kéan has stayed busy for 15 years since [10].",
+          "sources": [
+            10
+          ]
+        }
+      ],
+      "edge": [
+        {
+          "strength": "Fresh-roasted, single-origin coffee",
+          "detail": "Coffees roasted daily, single-origin beans, loose-leaf teas and local baked goods [13]; reviewers say it is roasted to their liking [12].",
+          "sources": [
+            13,
+            12
+          ]
+        },
+        {
+          "strength": "People and room",
+          "detail": "Reviewers praise friendly staff and a relaxing interior [11][12].",
+          "sources": [
+            11,
+            12
+          ]
+        },
+        {
+          "strength": "Deep loyal base",
+          "detail": "1,768 Yelp reviews [13], far more than nearby chain locations show [7][8].",
+          "sources": [
+            13,
+            7,
+            8
+          ]
+        }
+      ],
+      "moves": [
+        {
+          "action": "Run a weekend tasting flight of the current single-origin for regulars",
+          "why": "Blunts Da Vien's opening buzz on your street with your clearest advantage [14][13]",
+          "effort": "low",
+          "deadline": "this weekend",
+          "sources": [
+            14,
+            13
+          ]
+        },
+        {
+          "action": "Sell bags of beans at The District Farmers Market",
+          "why": "Weekly Sunday crowd of local shoppers [17]",
+          "effort": "med",
+          "deadline": "before Christmas",
+          "sources": [
+            17
+          ]
+        },
+        {
+          "action": "Offer holiday bean gift boxes at the Patchwork Show or donate to its scavenger-hunt basket",
+          "why": "Shop-local holiday buyers [18]",
+          "effort": "med",
+          "deadline": "check the show date",
+          "sources": [
+            18
+          ]
+        },
+        {
+          "action": "Push order-ahead pickup to commuters",
+          "why": "Takes away the speed argument for drive-throughs like Dutch Bros [16]",
+          "effort": "low",
+          "deadline": "",
+          "sources": [
+            16
+          ]
+        }
+      ],
+      "programs": [
+        {
+          "name": "Orange County Small Business Development Center",
+          "contact": "1300 S Bristol St, Santa Ana",
+          "detail": "Business consulting, marketing and financing help [20].",
+          "sources": [
+            20
+          ]
+        },
+        {
+          "name": "CA RISE (CalOSBA)",
+          "contact": "California Office of the Small Business Advocate",
+          "detail": "$13.2 million investment announced Nov 18; check whether cafes qualify [19].",
+          "sources": [
+            19
+          ]
+        }
+      ],
+      "social_posts": [
+        "Fifteen years on Newport Ave and still roasting every day. This weekend: a free tasting flight of our newest single-origin. Come say hi. ☕ #Tustin #ShopLocal",
+        "Find us at The District Farmers Market this Sunday, 9 to 1, with fresh-roasted beans for your holiday gifts."
+      ],
+      "evidence_note": "This plan was assembled from live Tavily results and written without the Claude agent (API key unavailable). Reddit returned no Tustin coffee threads. Chain distances are addresses only, not measured miles. Price comparison is a stretch metric and not included. The farmers-market and Patchwork moves are suggestions; confirm vendor availability first."
+    },
+    "sources": [
+      {
+        "n": 1,
+        "title": "Census QuickFacts: Tustin city (2020 Census, % change)",
+        "url": "https://www.census.gov/quickfacts/fact/table/tustincitycalifornia/HSD310223"
+      },
+      {
+        "n": 2,
+        "title": "Census QuickFacts: Tustin city (2025 estimate)",
+        "url": "https://www.census.gov/quickfacts/fact/table/tustincitycalifornia,US/RHI125222"
+      },
+      {
+        "n": 3,
+        "title": "Census QuickFacts: Tustin city (income)",
+        "url": "https://www.census.gov/quickfacts/fact/table/tustincitycalifornia/PST045224"
+      },
+      {
+        "n": 4,
+        "title": "338-unit affordable housing underway in Tustin (Urbanize LA)",
+        "url": "https://la.urbanize.city/post/338-unit-affordable-housing-development-underway-tustin"
+      },
+      {
+        "n": 5,
+        "title": "Starbucks, 15071 Newport Ave, Tustin (MapQuest)",
+        "url": "https://www.mapquest.com/us/california/starbucks-coffee-company-835928770"
+      },
+      {
+        "n": 6,
+        "title": "Starbucks, 13270 Newport Ave, Tustin (Birdeye)",
+        "url": "https://reviews.birdeye.com/starbucks-173505378249734"
+      },
+      {
+        "n": 7,
+        "title": "Starbucks, 3089 Edinger Ave, Tustin (Yahoo Local)",
+        "url": "https://local.yahoo.com/info-238653322-starbucks-tustin"
+      },
+      {
+        "n": 8,
+        "title": "Starbucks kiosk in Albertsons, Tustin (Apple Maps)",
+        "url": "https://maps.apple.com/place?place-id=I2FA59C4D3564A5D2"
+      },
+      {
+        "n": 9,
+        "title": "Starbucks, 15071 Newport Ave (Tripadvisor)",
+        "url": "https://www.tripadvisor.com/Restaurant_Review-g33198-d7134587-Reviews-Starbucks-Tustin_California.html"
+      },
+      {
+        "n": 10,
+        "title": "Kéan Coffee review (hyperborea.org)",
+        "url": "https://hyperborea.org/reviews/business/kean"
+      },
+      {
+        "n": 11,
+        "title": "Kean Coffee Artisan Roasters (Classic Bites and Brews)",
+        "url": "https://www.classicbitesandbrews.com/kean-coffee-2"
+      },
+      {
+        "n": 12,
+        "title": "Kean Coffee reviews (Sirved)",
+        "url": "https://www.sirved.com/restaurant/tustin-california-usa/kean-coffee-artisan-roasters/885173/menus"
+      },
+      {
+        "n": 13,
+        "title": "Kean Coffee Artisan Roasters (Yelp)",
+        "url": "https://www.yelp.com/biz/kean-coffee-artisan-roasters-tustin-3"
+      },
+      {
+        "n": 14,
+        "title": "Da Vien Tustin Is NOW OPEN (Facebook)",
+        "url": "https://www.facebook.com/DaVienCafe/videos/da-vien-tustin-is-now-open/1447803927531773"
+      },
+      {
+        "n": 15,
+        "title": "Da Vien Coffee menu, Garden Grove (Yelp)",
+        "url": "https://www.yelp.com/menu/da-vien-coffee-garden-grove-3"
+      },
+      {
+        "n": 16,
+        "title": "Dutch Bros expected to open Santa Ana location (New Santa Ana)",
+        "url": "https://newsantaana.com/dutch-bros-expected-to-open-santa-ana-location-before-years-end"
+      },
+      {
+        "n": 17,
+        "title": "Tustin The District Farmers Market guide",
+        "url": "https://southocbeaches.com/2026/12/06/tustin-the-district-farmers-market-guide-sunday-december-6-2026"
+      },
+      {
+        "n": 18,
+        "title": "Best Christmas markets in OC 2026 (OC Drop)",
+        "url": "https://ocdrop.com/events/christmas-markets-orange-county"
+      },
+      {
+        "n": 19,
+        "title": "CalOSBA CA RISE $13.2M investment (Facebook)",
+        "url": "https://www.facebook.com/CaliforniaOSBA/posts/-calosba-announces-132-million-investment-through-ca-risecalifornia-is-investing/1458499239797376"
+      },
+      {
+        "n": 20,
+        "title": "Orange County Small Business Development Center (Yelp)",
+        "url": "https://m.yelp.com/biz/orange-county-small-business-development-center-santa-ana"
+      },
+      {
+        "n": 21,
+        "title": "11 best coffee shops in Tustin (My Coffee Explorer)",
+        "url": "https://mycoffeeexplorer.com/guides/tustin-ca"
+      },
+      {
+        "n": 22,
+        "title": "Orange County coffee: roasters and cafes locals name (BeanBook)",
+        "url": "https://beanbook.app/discover/orange-county-coffee-the-roasters-cafes-and-new-openings-locals-name"
+      }
+    ],
+    "calls": 0,
+    "updated_at": "2026-12-12T20:30:00Z",
+    "note": "Seeded from live Tavily evidence while the Claude key was unavailable"
+  },
+  "briefs:chg_b357f4cff79e": [
+    {
+      "brief": {
+        "what_changed": "Da Vien Coffee opened at 13942 Newport Ave, Suite E on Nov 21 [1]. Confidence is medium: the opening comes from the business's own post.",
+        "confidence": "med",
+        "impact": "Confirmed as a threat, but HIGH may be generous: Da Vien specializes in Vietnamese coffee, especially egg coffee and ube and matcha-foam variations [3], while you win on fresh-roasted single origins [4]. Expect curious regulars to try it during opening weeks.",
+        "direction": "threat",
+        "magnitude": "high",
+        "actions": [
+          {
+            "text": "Run a free tasting flight of your newest single-origin on weekend mornings, so regulars have a reason to stay.",
+            "effort": "low",
+            "impact": "high",
+            "deadline": "this weekend",
+            "contact": "",
+            "sources": [
+              4
+            ]
+          },
+          {
+            "text": "Price check: their signature drinks run about $6 to $7 at their Garden Grove shop (egg cream coffee $6.90) [2]. Keep your drip and espresso clearly below that on the menu board.",
+            "effort": "low",
+            "impact": "med",
+            "deadline": "",
+            "contact": "",
+            "sources": [
+              2
+            ]
+          },
+          {
+            "text": "Add one limited Vietnamese-style coffee made with your own roast, to compete on their headline drink.",
+            "effort": "med",
+            "impact": "med",
+            "deadline": "within 2 weeks",
+            "contact": "",
+            "sources": [
+              3
+            ]
+          },
+          {
+            "text": "Meet new customers off your street at The District Farmers Market on Sundays.",
+            "effort": "med",
+            "impact": "med",
+            "deadline": "before Christmas",
+            "contact": "The District Farmers Market organizer",
+            "sources": [
+              5
+            ]
+          }
+        ],
+        "outcome": "Damage limited: keep most regulars through Da Vien's opening weeks and turn their egg-coffee buzz into a one-off visit, not a habit.",
+        "social_post": "Still roasting every morning on Newport Ave. Free tasting flight this weekend; bring a friend. ☕"
+      },
+      "sources": [
+        {
+          "n": 1,
+          "title": "Da Vien Tustin Is NOW OPEN (Facebook)",
+          "url": "https://www.facebook.com/DaVienCafe/videos/da-vien-tustin-is-now-open/1447803927531773"
+        },
+        {
+          "n": 2,
+          "title": "Da Vien Coffee menu, Garden Grove (Yelp)",
+          "url": "https://www.yelp.com/menu/da-vien-coffee-garden-grove-3"
+        },
+        {
+          "n": 3,
+          "title": "Da Vien Coffee (OCalpha)",
+          "url": "https://www.ocalpha.com/da-vien-coffee"
+        },
+        {
+          "n": 4,
+          "title": "Kean Coffee Artisan Roasters (Yelp)",
+          "url": "https://www.yelp.com/biz/kean-coffee-artisan-roasters-tustin-3"
+        },
+        {
+          "n": 5,
+          "title": "Tustin The District Farmers Market guide",
+          "url": "https://southocbeaches.com/2026/12/06/tustin-the-district-farmers-market-guide-sunday-december-6-2026"
+        }
+      ],
+      "question": "",
+      "created_at": "2026-12-12T20:30:00Z"
+    }
+  ]
 }
