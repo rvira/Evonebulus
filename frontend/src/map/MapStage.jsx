@@ -55,6 +55,19 @@ function addRegions(map, data) {
   for (const { beforeId: b, ...l } of regionLayers(beforeId)) map.addLayer(l, b);
 }
 
+// focus area clear of the UI panels, measured from the real DOM
+function measurePadding() {
+  const rect = (name) => document.querySelector(`[data-panel="${name}"]`)?.getBoundingClientRect();
+  const l = rect('left'), r = rect('right');
+  const w = window.innerWidth, h = window.innerHeight;
+  return {
+    left: w >= 768 && l ? Math.round(l.right + 8) : 0,
+    right: w >= 1024 && r ? Math.round(w - r.left + 8) : 0,
+    top: 0,
+    bottom: w < 1024 && r ? Math.round(h - r.top + 8) : 0,
+  };
+}
+
 export default function MapStage() {
   const el = useRef(null);
   const mapRef = useRef(null);
@@ -202,21 +215,14 @@ export default function MapStage() {
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return undefined;
-    const apply = (duration) => {
-      const rect = (name) => document.querySelector(`[data-panel="${name}"]`)?.getBoundingClientRect();
-      const l = rect('left'), r = rect('right');
-      const w = window.innerWidth, h = window.innerHeight;
-      map.easeTo({ padding: {
-        left: w >= 768 && l ? Math.round(l.right + 8) : 0,
-        right: w >= 1024 && r ? Math.round(w - r.left + 8) : 0,
-        top: 0,
-        bottom: w < 1024 && r ? Math.round(h - r.top + 8) : 0,
-      }, duration });
+    const apply = () => {
+      if (map.isMoving()) { map.once('moveend', apply); return; }
+      map.easeTo({ padding: measurePadding(), duration: 200 });
     };
     let ro;
     const id = requestAnimationFrame(() => {
-      apply(0);
-      ro = new ResizeObserver(() => apply(200));
+      apply();
+      ro = new ResizeObserver(apply);
       document.querySelectorAll('[data-panel]').forEach((n) => ro.observe(n));
       ro.observe(document.documentElement);
     });
@@ -225,7 +231,8 @@ export default function MapStage() {
 
   useEffect(() => {
     const p = points.find((x) => x.id === selectedId);
-    if (p && mapRef.current) mapRef.current.easeTo({ center: p.position, duration: 900 });
+    const map = mapRef.current;
+    if (p && map) map.easeTo({ center: p.position, zoom: Math.max(map.getZoom(), 14.1), padding: measurePadding(), duration: 1600 });
   }, [selectedId, points]);
 
   return <div ref={el} style={{ position: 'absolute', inset: 0 }} />;
