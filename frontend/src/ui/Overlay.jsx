@@ -3,16 +3,18 @@ import HealthPanel from './HealthPanel.jsx';
 import EventList from './EventList.jsx';
 import EventDetail from './EventDetail.jsx';
 import MapKey from './MapKey.jsx';
+import DemoCaption from './DemoCaption.jsx';
 import { useTurfStore } from '../state/useTurfStore.js';
 
 // All 2D UI. Knows nothing about three.js: it reads and writes the store only.
 export default function Overlay({ webgl, mapMode }) {
   const selectedId = useTurfStore((s) => s.selectedId);
   const sample = useTurfStore((s) => s.sample);
+  const demo = useTurfStore((s) => s.demo);
   return (
     <div className="flex h-full flex-col">
       <TopBar />
-      {sample && (
+      {sample && !demo && (
         <div className="pointer-events-auto mx-4 mt-2 rounded-lg border border-amber/30 bg-ink-900/90 px-3 py-2 text-[13px] text-ink-300">
           Sample data for previewing the map. Remove <span className="font-mono">?sample</span> to see your real intel
         </div>
@@ -30,6 +32,7 @@ export default function Overlay({ webgl, mapMode }) {
         )}
       </div>
       {webgl && <MapKey mapMode={mapMode} />}
+      {demo && <DemoCaption />}
     </div>
   );
 }

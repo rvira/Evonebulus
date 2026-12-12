@@ -3,6 +3,7 @@ import { useTurfStore } from './state/useTurfStore.js';
 import { useAutoRefresh } from './hooks/useAutoRefresh.js';
 import { useWebGL } from './hooks/useWebGL.js';
 import Overlay from './ui/Overlay.jsx';
+import { useDemoDirector } from './hooks/useDemoDirector.js';
 import Gate from './ui/Gate.jsx';
 
 // The 3D stack (three, R3F, drei, rapier WASM, postprocessing) is a separate lazy chunk.
@@ -17,6 +18,7 @@ export default function App() {
 
   useEffect(() => { load(); }, [load]);
   useAutoRefresh(status === 'ready');
+  useDemoDirector();
 
   return (
     <div className="relative h-full w-full overflow-hidden bg-ink-950">
