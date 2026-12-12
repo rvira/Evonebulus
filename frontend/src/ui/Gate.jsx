@@ -13,7 +13,7 @@ export default function Gate() {
           <>
             <p className="mt-2 text-ink-300">Sign in to see what the chains near you are doing</p>
             <div className="mt-4 flex gap-2">
-              <a href="/login" className="inline-flex h-9 flex-1 items-center justify-center rounded-lg border border-white/[0.08] text-[13px] text-ink-300 transition-colors hover:bg-ink-800">Log in</a>
+              <a href="/admin" className="inline-flex h-9 flex-1 items-center justify-center rounded-lg border border-white/[0.08] text-[13px] text-ink-300 transition-colors hover:bg-ink-800">Log in</a>
               <button onClick={demoLogin} className="h-9 flex-1 rounded-lg bg-ink-50 text-[13px] font-medium text-ink-950 transition-colors hover:bg-white">Demo login</button>
             </div>
           </>

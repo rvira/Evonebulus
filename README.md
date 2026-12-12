@@ -31,6 +31,8 @@ Click **Demo login** to open the Kéan Coffee (Tustin) dashboard.
 **Why agents vs pipelines:** Scout and Responder are agentic because each search depends on the last result and a person is waiting. Refreshes run every 5 minutes on a fixed budget, so they're fixed pipelines feeding one structured Claude call.
 
 ## Deploy (Vercel)
+The map dashboard is at `/`, and the existing login is at `/admin` (`/login` redirects there). Run `npm run build` before serving the production files locally; it builds the map at `/turf/` and places its entry page at `/`.
+
 Set `ANTHROPIC_API_KEY`, `TAVILY_API_KEY`, `CRON_SECRET` (and optionally `CLAUDE_MODEL`, `CLAUDE_FAST_MODEL`, `DEMO_NO_COOLDOWN=1`) in Project → Settings → Environment Variables. Connect Upstash Redis from the Marketplace for persistence (`KV_REST_API_URL`/`KV_REST_API_TOKEN`); without it the app runs on seed data + memory. `vercel.json` schedules `/api/cron/refresh` daily at 14:00 UTC (6 AM PT).
 
 ## Limits (said plainly)
