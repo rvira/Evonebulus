@@ -93,3 +93,11 @@ The swap points are marked in `world/HomeShop.jsx` and `world/City.jsx`. Keep bu
 `@react-three/fiber` is pinned to `9.7.0`. In 9.8.0 to 9.8.2, drei's `<Html>` mounts its container but never renders its children (tested with React 19.0, 19.1, 19.2 and 19.3). 9.7.0 and earlier work. Recheck when a newer R3F ships.
 
 r3f 9.7.0 lists Expo packages as optional peers, and npm 10 fails to resolve them against React 19.3. Install with `npm install --legacy-peer-deps` for that reason (or add `legacy-peer-deps=true` to a `.npmrc` here). `postprocessing` is listed as a direct dependency because that flag skips peer installs.
+
+## Demo mode
+
+`/turf/?demo` plays a scripted walkthrough on the real seed data (no API needed) and loops, for live demos and screen recordings. The Overlay's sample notice is hidden; `?sample` keeps it.
+
+The script (about 55 s per loop): title card; health panel spotlight; hover through four events (list and map light up together); fly to the Da Vien Coffee threat and scroll its actions; Dutch Bros (real address); The District Farmers Market (opportunity); back to the default view; closing card. Steps whose event is missing from the data are skipped.
+
+Press Space or click the Demo pill (top center) to pause and resume. Any manual click also pauses. The script lives in `src/hooks/useDemoDirector.js` and drives the app only through store actions (`select`, `hover`, `demoCaption`, `resetView`).
