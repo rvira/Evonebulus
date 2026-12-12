@@ -128,7 +128,7 @@ function detailHtml(c) {
   const isThreat = c.direction === 'threat';
   const src = c.url ? ` · <a href="${esc(c.url)}" target="_blank" rel="noopener">source</a>` : '';
   const acts = (c.actions || []).map((a) => `
-    <li>${esc(a.text)}<div class="act-meta">Effort: ${esc(a.effort || '?')} · Impact: ${esc(a.impact || '?')}${a.deadline ? ` · by ${esc(fmtDate(a.deadline))}` : ''}</div></li>`).join('');
+    <li>${esc(a.text)}<div class="act-meta">Effort: ${esc(a.effort || '?')} · Impact: ${esc(a.impact || '?')}${a.deadline ? ` · ${esc(deadlineText(fmtDate(a.deadline)))}` : ''}</div></li>`).join('');
   return `
     <div class="ev-detail">
       <div class="ev-meta ${esc(c.direction)}">${isThreat ? '▼ Threat' : '▲ Opportunity'} · ${esc(magLabel(c.magnitude))} · <span class="muted">confidence ${esc(c.confidence || 'n/a')} · ${esc(fmtDate(c.published || c.created_at))}${src}<span class="type-chip">${esc(TYPE_LABELS[c.type] || c.type || '')}</span></span></div>
@@ -192,7 +192,7 @@ function renderBrief(brief, sources) {
   const isThreat = brief.direction === 'threat';
   const acts = (brief.actions || []).map((a) => `
     <li>${cite(a.text, sources)} ${citeList(a.sources, sources)}
-      <div class="act-meta">Effort: ${esc(a.effort || '?')} · Impact: ${esc(a.impact || '?')}${a.deadline ? ` · by ${esc(a.deadline)}` : ''}${a.contact ? ` · Contact: ${esc(a.contact)}` : ''}</div></li>`).join('');
+      <div class="act-meta">Effort: ${esc(a.effort || '?')} · Impact: ${esc(a.impact || '?')}${a.deadline ? ` · ${esc(deadlineText(a.deadline))}` : ''}${a.contact ? ` · Contact: ${esc(a.contact)}` : ''}</div></li>`).join('');
   return `<div class="brief">
     <h4>What changed</h4><p>${cite(brief.what_changed || '', sources)} <span class="muted small">(confidence ${esc(brief.confidence || 'n/a')})</span></p>
     <h4>Likely impact</h4><p>${cite(brief.impact || '', sources)}${brief.direction ? ` <span class="muted small">(${esc(brief.direction)} · ${esc(brief.magnitude || '')})</span>` : ''}</p>
@@ -332,3 +332,5 @@ else {
 // Helpers: the page adds the 'Damage limited' / 'Expected upside' label itself, so drop it if the text repeats it.
 function stripOutcomeLabel(t) { return String(t || '').replace(/^\s*(damage limited|expected upside)\s*:\s*/i, ''); }
 function plural(n, one, many) { return `${n} ${n === 1 ? one : many}`; }
+// Deadlines are free text ('Dec 20', 'before Christmas', 'within 7 days'): only add 'by' when it reads naturally.
+function deadlineText(d) { d = String(d || '').trim(); return /^(by|before|after|within|this|next|today|tonight|tomorrow|end|check|asap|ongoing)\b/i.test(d) ? d : `by ${d}`; }
