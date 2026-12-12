@@ -12,6 +12,7 @@ export default defineConfig({
   optimizeDeps: { include: ['@deck.gl/core', '@deck.gl/layers', '@deck.gl/maplibre'] },
   server: {
     port: 5173,
+    fs: { allow: ['..'] }, // ?sample imports ../data/seed-*.json from the repo root
     proxy: { '/api': { target: 'http://localhost:3000', changeOrigin: false } },
   },
   build: {
