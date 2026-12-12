@@ -361,5 +361,297 @@
         "url": "https://mycoffeeexplorer.com/guides/tustin-ca"
       }
     ]
+  },
+  {
+    "id": "chg_088927263b79",
+    "username": "demo-retail",
+    "sources": [
+      {
+        "n": 1,
+        "title": "New Barnes & Noble opens at South Coast Plaza (Patch)",
+        "url": "https://patch.com/california/newportbeach/new-barnes-noble-opens-doors-south-coast-plaza"
+      },
+      {
+        "n": 2,
+        "title": "Barnes & Noble returned to Costa Mesa (Greer's OC)",
+        "url": "https://greersoc.com/index.php/blogs/misc/barnes_noble_returned_to_costa_mesa"
+      },
+      {
+        "n": 3,
+        "title": "Major bookstore opening 27,000 sq ft store in Costa Mesa (What Now)",
+        "url": "https://whatnow.com/orange-county/retail/a-major-bookstore-is-opening-a-new-27000-square-foot-store-in-costa-mesa"
+      }
+    ],
+    "type": "chain_move",
+    "url": "https://patch.com/california/newportbeach/new-barnes-noble-opens-doors-south-coast-plaza",
+    "published": "2026-08-15",
+    "created_at": "2026-12-08T17:00:00Z",
+    "headline": "Barnes & Noble opened a 27,000 sq ft flagship at South Coast Plaza",
+    "summary": "B&N returned to Costa Mesa with a 27,000 sq ft store at South Coast Plaza, its fourth new OC location.",
+    "direction": "threat",
+    "magnitude": "high",
+    "confidence": "high",
+    "rationale": "A big-box bookseller in the nearest regional mall competes directly for holiday book and gift buyers. Upside: it can not match your curation or personal recommendations.",
+    "what_happened": "Barnes & Noble opened a 27,000-square-foot book and media store at South Coast Plaza, its fourth new location in Orange County [1]. It opened in August on the mall's upper level, bringing B&N back to Costa Mesa after more than a decade [2][3].",
+    "actions": [
+      {
+        "text": "Put staff picks and signed or local-author titles front and center; that is what a chain can not copy.",
+        "effort": "low",
+        "impact": "high",
+        "deadline": "before Dec 20"
+      },
+      {
+        "text": "Offer free gift wrapping and holiday hold-for-pickup to win last-minute shoppers.",
+        "effort": "low",
+        "impact": "med",
+        "deadline": "this week"
+      },
+      {
+        "text": "Start a simple loyalty or book-club discount for regulars.",
+        "effort": "med",
+        "impact": "med"
+      }
+    ],
+    "outcome": "Damage limited: keep loyal readers and holiday gift buyers who want curation, not aisles."
+  },
+  {
+    "id": "chg_494ed4937456",
+    "username": "demo-retail",
+    "sources": [
+      {
+        "n": 1,
+        "title": "Santa Strolling the Village (Visit Newport Beach)",
+        "url": "https://visitnewportbeach.com/events/santa-strolling-the-village-2026-12-12"
+      },
+      {
+        "n": 2,
+        "title": "Lido Marina Village holiday party (Instagram)",
+        "url": "https://www.instagram.com/reel/Dg0Eyo6PIK1"
+      },
+      {
+        "n": 3,
+        "title": "Merry Lido Christmas market (Facebook)",
+        "url": "https://www.facebook.com/thefemalemakermarket/posts/tomorrow-its-a-merry-lido-christmas-at-lido-marina-village-on-the-lido-deck-lido/1794978835961575"
+      }
+    ],
+    "type": "local_event",
+    "url": "https://visitnewportbeach.com/events/santa-strolling-the-village-2026-12-12",
+    "published": "2026-12-12",
+    "created_at": "2026-12-12T18:00:00Z",
+    "headline": "Today: Santa stroll and holiday market at Lido Marina Village",
+    "summary": "Santa strolls Lido Marina Village 12 to 4 pm on Dec 12; a free holiday party runs 10 am to 4 pm on the Lido Deck.",
+    "direction": "opportunity",
+    "magnitude": "high",
+    "confidence": "high",
+    "rationale": "A family holiday crowd in your own complex today is the single best chance to sell gifts and children's books this month.",
+    "what_happened": "Visit Newport Beach lists Santa strolling Lido Marina Village, 3434 Via Lido, on Dec 12 from 12 to 4 pm [1]. Lido Marina Village also announced a free, family and pet friendly holiday party on the Lido Deck on Saturday, Dec 12, 10 am to 4 pm [2], with a Merry Lido Christmas makers market [3].",
+    "actions": [
+      {
+        "text": "Put a children's picture-book table and gift bundles at the door during the 12 to 4 pm Santa stroll.",
+        "effort": "low",
+        "impact": "high",
+        "deadline": "today"
+      },
+      {
+        "text": "Hand out a 10% \"visit us again before Christmas\" card to every family that comes in.",
+        "effort": "low",
+        "impact": "med",
+        "deadline": "today"
+      },
+      {
+        "text": "Post a story inviting event-goers in for warm-up reading and gift wrapping.",
+        "effort": "low",
+        "impact": "med",
+        "deadline": "today"
+      }
+    ],
+    "outcome": "Expected upside: one of the busiest gift-sales days of the season, plus new families on your list."
+  },
+  {
+    "id": "chg_d7c58b35f47d",
+    "username": "demo-retail",
+    "sources": [
+      {
+        "n": 1,
+        "title": "Barnes & Noble Irvine (Yelp)",
+        "url": "https://www.yelp.com/search?find_desc=Barnes+%26+Noble&find_loc=Irvine%2C+CA"
+      },
+      {
+        "n": 2,
+        "title": "Lido Village Books (MapQuest reviews)",
+        "url": "https://www.mapquest.com/us/california/lido-village-books-640539695"
+      }
+    ],
+    "type": "review_shift",
+    "url": "https://www.yelp.com/search?find_desc=Barnes+%26+Noble&find_loc=Irvine%2C+CA",
+    "published": "2026-11-30",
+    "created_at": "2026-12-06T17:00:00Z",
+    "headline": "Nearby Barnes & Noble stores rate 3.3 and 3.6 on Yelp",
+    "summary": "B&N Irvine Spectrum rates 3.3 (249 reviews) and B&N Tustin 3.6 (70 reviews) on Yelp.",
+    "direction": "opportunity",
+    "magnitude": "medium",
+    "confidence": "med",
+    "rationale": "Middling chain ratings next to your glowing reviews are a story you can tell: service and expertise.",
+    "what_happened": "Yelp shows Barnes & Noble at Irvine Spectrum Center with 3.3 stars (249 reviews) and the Tustin store with 3.6 (70 reviews) [1]. A top review of Lido Village Books calls it \"a treasure\" and praises the \"incredibly knowledgeable and helpful owner\" [2].",
+    "actions": [
+      {
+        "text": "Ask happy customers to leave a review this month; keep the gap visible.",
+        "effort": "low",
+        "impact": "med"
+      },
+      {
+        "text": "Use \"Ask the owner for a recommendation\" signage and social posts.",
+        "effort": "low",
+        "impact": "med"
+      }
+    ],
+    "outcome": "Expected upside: more first-time visitors who choose you for service."
+  },
+  {
+    "id": "chg_b1f07e587380",
+    "username": "demo-retail",
+    "sources": [
+      {
+        "n": 1,
+        "title": "Target pushes holiday deals and giveaways on gifts",
+        "url": "https://corporate.target.com/press/release/2026/11/target-announces-black-friday-deals-and-giveaways-to-help-families-save-big-on-gifts-they-ll-love-to"
+      }
+    ],
+    "type": "chain_move",
+    "url": "https://corporate.target.com/press/release/2026/11/target-announces-black-friday-deals-and-giveaways-to-help-families-save-big-on-gifts-they-ll-love-to",
+    "published": "2026-11-17",
+    "created_at": "2026-12-02T17:00:00Z",
+    "headline": "Target pushes holiday deals and giveaways on gifts",
+    "summary": "Target announced Black Friday and season-long deals to help families stretch holiday budgets.",
+    "direction": "threat",
+    "magnitude": "low",
+    "confidence": "high",
+    "rationale": "Discount gifting pressure, including books and kids' items, but not a direct rival for curated reading.",
+    "what_happened": "Target announced Black Friday deals and giveaways and said it is helping families stretch their holiday budgets across the season [1].",
+    "actions": [
+      {
+        "text": "Bundle a book with a small gift at a round price instead of discounting.",
+        "effort": "low",
+        "impact": "low"
+      },
+      {
+        "text": "Stress what a big box does not have: hand-picked titles and gift advice.",
+        "effort": "low",
+        "impact": "low"
+      }
+    ],
+    "outcome": "Damage limited: compete on value and advice, not on price."
+  },
+  {
+    "id": "chg_2fd3438a16c6",
+    "username": "demo-retail",
+    "sources": [
+      {
+        "n": 1,
+        "title": "Orange County Booksellers Club invites indie shops to work together",
+        "url": "https://www.instagram.com/p/DgrTQlKOssf"
+      }
+    ],
+    "type": "program",
+    "url": "https://www.instagram.com/p/DgrTQlKOssf",
+    "published": "2026-12-07",
+    "created_at": "2026-12-09T17:00:00Z",
+    "headline": "Orange County Booksellers Club invites indie shops to work together",
+    "summary": "LibroMobile Arts Cooperative facilitates an Orange County Booksellers Club for independent booksellers.",
+    "direction": "opportunity",
+    "magnitude": "medium",
+    "confidence": "med",
+    "rationale": "Joint promotion with other OC indies (crawls, shared events) amplifies your marketing against the chains.",
+    "what_happened": "An open letter to Orange County booksellers says the Orange County Booksellers Club, facilitated by LibroMobile Arts Cooperative & Bookstore, aims to foster unity among independent booksellers across the region [1].",
+    "actions": [
+      {
+        "text": "Reach out to LibroMobile to join the Booksellers Club.",
+        "effort": "low",
+        "impact": "med",
+        "deadline": "this month"
+      },
+      {
+        "text": "Propose a shared OC indie bookstore crawl or passport for January.",
+        "effort": "med",
+        "impact": "med"
+      }
+    ],
+    "outcome": "Expected upside: shared marketing reach you could not buy alone."
+  },
+  {
+    "id": "chg_686833a181f2",
+    "username": "demo-retail",
+    "sources": [
+      {
+        "n": 1,
+        "title": "Social reel promotes a winter bookstore crawl on Via Lido",
+        "url": "https://www.instagram.com/reel/Dg1UOwPqPsk"
+      }
+    ],
+    "type": "local_buzz",
+    "url": "https://www.instagram.com/reel/Dg1UOwPqPsk",
+    "published": "2026-12-10",
+    "created_at": "2026-12-11T17:00:00Z",
+    "headline": "Social reel promotes a winter bookstore crawl on Via Lido",
+    "summary": "An Instagram reel suggests a cold-weather bookstore crawl with stops on Via Lido, Newport Beach.",
+    "direction": "opportunity",
+    "magnitude": "low",
+    "confidence": "low",
+    "rationale": "Shows appetite for cozy bookstore outings; one social post, so low confidence.",
+    "what_happened": "An Instagram reel says \"it's time for a bookstore crawl\" as the weather turns colder, listing cozy reads, picture books, art and travel books on Via Lido, Newport Beach [1].",
+    "actions": [
+      {
+        "text": "Share or repost the reel and invite crawlers in.",
+        "effort": "low",
+        "impact": "low"
+      },
+      {
+        "text": "Offer a stamp or small treat for crawl visitors.",
+        "effort": "low",
+        "impact": "low"
+      }
+    ],
+    "outcome": "Expected upside: a little extra discovery from social."
+  },
+  {
+    "id": "chg_13a392e746d3",
+    "username": "demo-retail",
+    "sources": [
+      {
+        "n": 1,
+        "title": "Lido Village Books (MapQuest, new location photo)",
+        "url": "https://www.mapquest.com/us/california/lido-village-books-457246567"
+      },
+      {
+        "n": 2,
+        "title": "Lido Village Books (MapQuest)",
+        "url": "https://www.mapquest.com/us/california/lido-village-books-640539695"
+      }
+    ],
+    "type": "review_shift",
+    "url": "https://www.mapquest.com/us/california/lido-village-books-457246567",
+    "published": "2026-12-01",
+    "created_at": "2026-12-04T17:00:00Z",
+    "headline": "Listings show two addresses: Via Lido and a new Via Oporto suite",
+    "summary": "A MapQuest listing photo mentions a new location at 3424 Via Oporto Ste 102B, \"just behind the old store\".",
+    "direction": "threat",
+    "magnitude": "low",
+    "confidence": "low",
+    "rationale": "If customers find an outdated address, some may not make it to the door. Unclear which listing is current.",
+    "what_happened": "One MapQuest listing has a photo captioned \"Our new location at 3424 Via Oporto ste 102B -- just behind the old store\" [1], while other listings still show 3424 Via Lido, Ste 103 [2].",
+    "actions": [
+      {
+        "text": "Check Google, Yelp, Apple Maps and MapQuest show one correct address.",
+        "effort": "low",
+        "impact": "med",
+        "deadline": "this week"
+      },
+      {
+        "text": "Add a \"find us\" line with the current address to your website and social bios.",
+        "effort": "low",
+        "impact": "low"
+      }
+    ],
+    "outcome": "Damage limited: no lost holiday shoppers due to a wrong address."
   }
 ]
