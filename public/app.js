@@ -103,19 +103,19 @@ export function errMsg(e) {
   return String(e);
 }
 
-/** Fetch /api/me (optionally recording a visit). Redirects to / when logged out. */
+/** Fetch /api/me (optionally recording a visit). Redirects to admin login when logged out. */
 export async function requireUser(visit = false) {
   try {
     return await api('/api/me' + (visit ? '?visit=1' : ''));
   } catch (e) {
-    if (e.status === 401) { location.href = '/'; return new Promise(() => {}); }
+    if (e.status === 401) { location.href = '/admin'; return new Promise(() => {}); }
     throw e;
   }
 }
 
 export async function logout() {
   try { await api('/api/logout', { method: 'POST' }); } catch { /* ignore */ }
-  location.href = '/';
+  location.href = '/admin';
 }
 
 let toastTimer;

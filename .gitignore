@@ -14,3 +14,4 @@ kb/kb.json
 # Vercel
 .vercel/
 public/turf/
+public/index.html

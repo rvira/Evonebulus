@@ -4,8 +4,10 @@
   "buildCommand": "npm run build",
   "outputDirectory": "public",
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/login", "destination": "/admin", "permanent": true }
+  ],
   "rewrites": [
-    { "source": "/login", "destination": "/index.html" },
     { "source": "/api/:path*", "destination": "/api/router?path=:path*" }
   ],
   "functions": {

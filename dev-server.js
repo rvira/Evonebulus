@@ -18,7 +18,8 @@ const server = http.createServer(async (req, res) => {
       const { default: router } = await import(pathToFileURL(join(ROOT, 'api', 'router.js')).href);
       return await router(req, res);
     }
-    let rel = pathname === '/' || pathname === '/login' ? '/index.html' : pathname;
+    if (pathname === '/login') { res.writeHead(308, { Location: '/admin' }); return res.end(); }
+    let rel = pathname === '/' ? '/index.html' : pathname === '/turf' || pathname === '/turf/' ? '/turf/index.html' : pathname;
     if (!extname(rel)) rel += '.html';
     const file = join(ROOT, 'public', normalize(rel).replace(/^([/\\])+/, ''));
     if (!file.startsWith(join(ROOT, 'public')) || !(await exists(file))) { res.statusCode = 404; return res.end('Not found'); }

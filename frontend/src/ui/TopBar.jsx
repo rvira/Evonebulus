@@ -13,7 +13,7 @@ export default function TopBar() {
 
   return (
     <header className="pointer-events-auto flex h-14 items-center gap-4 border-b border-white/[0.08] bg-ink-950/80 px-4 backdrop-blur">
-      <a href="/turf/" className="text-[15px] font-medium text-ink-50">Home Turf</a>
+      <a href="/" className="text-[15px] font-medium text-ink-50">Home Turf</a>
       {business && <span className="text-ink-300">{business.name}, {business.city}</span>}
       <div className="flex-1" />
       {refresh.running && refresh.mode === 'auto' && <span className="font-mono text-[12px] text-ink-400">Checking for updates…</span>}
@@ -36,7 +36,7 @@ export default function TopBar() {
             {[['/plan', 'Battle plan'], ['/scorecard', 'Market scorecard'], ['/sources', 'Data sources'], ['/dashboard', '2D dashboard'], ['/setup', 'Edit business']].map(([href, label]) => (
               <a key={href} href={href} className="rounded-lg px-3 py-2 text-ink-300 transition-colors hover:bg-ink-800 hover:text-ink-50">{label}</a>
             ))}
-            <button onClick={async () => { await fetch('/api/logout', { method: 'POST' }); location.href = '/login'; }}
+            <button onClick={async () => { await fetch('/api/logout', { method: 'POST' }); location.href = '/admin'; }}
               className="rounded-lg px-3 py-2 text-left text-ink-300 transition-colors hover:bg-ink-800 hover:text-ink-50">Log out</button>
           </nav>
         )}
