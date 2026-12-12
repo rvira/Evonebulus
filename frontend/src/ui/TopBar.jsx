@@ -33,7 +33,7 @@ export default function TopBar() {
         </button>
         {open && (
           <nav className="absolute right-0 top-10 z-50 flex w-48 flex-col rounded-xl border border-white/[0.08] bg-ink-850 p-1 text-[13px]">
-            {[['/plan', 'Battle plan'], ['/scorecard', 'Market scorecard'], ['/sources', 'Data sources'], ['/dashboard', '2D dashboard'], ['/setup', 'Edit business']].map(([href, label]) => (
+            {[['/plan', 'Battle plan'], ['/scorecard', 'Market scorecard'], ['/sources', 'Data sources'], ['/dashboard-2d', '2D dashboard'], ['/setup', 'Edit business']].map(([href, label]) => (
               <a key={href} href={href} className="rounded-lg px-3 py-2 text-ink-300 transition-colors hover:bg-ink-800 hover:text-ink-50">{label}</a>
             ))}
             <button onClick={async () => { await fetch('/api/logout', { method: 'POST' }); location.href = '/login'; }}

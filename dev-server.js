@@ -6,6 +6,10 @@ import { join, extname, normalize } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const PORT = Number(process.env.PORT) || 3000;
+// The 3D app (frontend/, Vite) is the main screen. Opening the backend's home or dashboard sends
+// the browser there. Set FRONTEND_URL to change where; the old 2D dashboard stays at /dashboard-2d.
+const FRONTEND_URL = (process.env.FRONTEND_URL || 'http://localhost:5173').replace(/\/$/, '');
+const TO_FRONTEND = new Set(['/', '/dashboard']);
 const ROOT = process.cwd();
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon' };
 
@@ -18,7 +22,12 @@ const server = http.createServer(async (req, res) => {
       const { default: router } = await import(pathToFileURL(join(ROOT, 'api', 'router.js')).href);
       return await router(req, res);
     }
-    let rel = pathname === '/' || pathname === '/login' ? '/index.html' : pathname;
+    if (TO_FRONTEND.has(pathname)) {
+      res.statusCode = 302;
+      res.setHeader('Location', `${FRONTEND_URL}/turf/`);
+      return res.end();
+    }
+    let rel = pathname === '/login' ? '/index.html' : pathname === '/dashboard-2d' ? '/dashboard.html' : pathname;
     if (!extname(rel)) rel += '.html';
     const file = join(ROOT, 'public', normalize(rel).replace(/^([/\\])+/, ''));
     if (!file.startsWith(join(ROOT, 'public')) || !(await exists(file))) { res.statusCode = 404; return res.end('Not found'); }

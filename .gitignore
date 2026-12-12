@@ -14,3 +14,7 @@ kb/kb.json
 # Vercel
 .vercel/
 public/turf/
+
+# Local agent skills and Claude session outputs: not part of the app
+.claude/
+frontend/Claude outputs/
