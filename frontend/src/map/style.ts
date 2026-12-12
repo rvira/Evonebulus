@@ -65,7 +65,7 @@ const BUILDINGS_3D: LayerSpecification = {
     ],
     'fill-extrusion-height': ['interpolate', ['linear'], ['zoom'], 13, 0, 13.5, ['coalesce', ['get', 'render_height'], 0]],
     'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0],
-    'fill-extrusion-opacity': 0.92,
+    'fill-extrusion-opacity': 0.8,
     'fill-extrusion-vertical-gradient': true,
   },
 };
