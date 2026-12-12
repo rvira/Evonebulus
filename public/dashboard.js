@@ -73,7 +73,7 @@ function renderHealth() {
     </div>
     <p class="health-summary">${cite(health.summary || '', health.sources)}</p>
     ${health.top_action && health.top_action.text ? `<button class="do-first" id="doFirst"><b>Do this first:</b> ${esc(health.top_action.text)} →</button>` : ''}
-    <div class="counts">${c.high_threats ?? 0} high threats · ${c.high_opps ?? 0} high opportunities · ${c.total ?? changes.length} events tracked</div>`;
+    <div class="counts">${plural(c.high_threats ?? 0, 'high threat', 'high threats')} · ${plural(c.high_opps ?? 0, 'high opportunity', 'high opportunities')} · ${plural(c.total ?? changes.length, 'event', 'events')} tracked</div>`;
   $('miniRefresh').addEventListener('click', () => refresh('full'));
   const df = $('doFirst');
   if (df) df.addEventListener('click', () => {
@@ -128,7 +128,7 @@ function detailHtml(c) {
   const isThreat = c.direction === 'threat';
   const src = c.url ? ` · <a href="${esc(c.url)}" target="_blank" rel="noopener">source</a>` : '';
   const acts = (c.actions || []).map((a) => `
-    <li>${esc(a.text)}<div class="act-meta">Effort: ${esc(a.effort || '?')} · Impact: ${esc(a.impact || '?')}${a.deadline ? ` · by ${esc(fmtDate(a.deadline))}` : ''}</div></li>`).join('');
+    <li>${esc(a.text)}<div class="act-meta">Effort: ${esc(a.effort || '?')} · Impact: ${esc(a.impact || '?')}${a.deadline ? ` · ${esc(deadlineText(fmtDate(a.deadline)))}` : ''}</div></li>`).join('');
   return `
     <div class="ev-detail">
       <div class="ev-meta ${esc(c.direction)}">${isThreat ? '▼ Threat' : '▲ Opportunity'} · ${esc(magLabel(c.magnitude))} · <span class="muted">confidence ${esc(c.confidence || 'n/a')} · ${esc(fmtDate(c.published || c.created_at))}${src}<span class="type-chip">${esc(TYPE_LABELS[c.type] || c.type || '')}</span></span></div>
@@ -136,7 +136,7 @@ function detailHtml(c) {
       <p><b>What happened:</b> ${cite(c.what_happened || c.summary || '', c.sources)}</p>
       <p><b>Why it matters to you:</b> ${cite(c.rationale || '', c.sources)}</p>
       ${acts ? `<div class="actions-head ${esc(c.direction)}">${isThreat ? 'MITIGATE THE DAMAGE' : 'CAPITALIZE ON IT'}</div><ol class="actions">${acts}</ol>` : ''}
-      ${c.outcome ? `<p class="outcome">${isThreat ? 'Damage limited' : 'Expected upside'}: ${cite(c.outcome, c.sources)}</p>` : ''}
+      ${c.outcome ? `<p class="outcome">${isThreat ? 'Damage limited' : 'Expected upside'}: ${cite(stripOutcomeLabel(c.outcome), c.sources)}</p>` : ''}
       <div class="ev-buttons">
         <button class="btn-primary" data-act="dig">Dig deeper: research a full plan</button>
         <form class="ask" data-act="ask"><input placeholder="Ask about this event…" name="q"><button type="submit">Ask</button></form>
@@ -192,12 +192,12 @@ function renderBrief(brief, sources) {
   const isThreat = brief.direction === 'threat';
   const acts = (brief.actions || []).map((a) => `
     <li>${cite(a.text, sources)} ${citeList(a.sources, sources)}
-      <div class="act-meta">Effort: ${esc(a.effort || '?')} · Impact: ${esc(a.impact || '?')}${a.deadline ? ` · by ${esc(a.deadline)}` : ''}${a.contact ? ` · Contact: ${esc(a.contact)}` : ''}</div></li>`).join('');
+      <div class="act-meta">Effort: ${esc(a.effort || '?')} · Impact: ${esc(a.impact || '?')}${a.deadline ? ` · ${esc(deadlineText(a.deadline))}` : ''}${a.contact ? ` · Contact: ${esc(a.contact)}` : ''}</div></li>`).join('');
   return `<div class="brief">
     <h4>What changed</h4><p>${cite(brief.what_changed || '', sources)} <span class="muted small">(confidence ${esc(brief.confidence || 'n/a')})</span></p>
     <h4>Likely impact</h4><p>${cite(brief.impact || '', sources)}${brief.direction ? ` <span class="muted small">(${esc(brief.direction)} · ${esc(brief.magnitude || '')})</span>` : ''}</p>
     ${acts ? `<h4 style="color:${isThreat ? 'var(--threat)' : 'var(--opp)'}">${isThreat ? 'Mitigate the damage' : 'Capitalize on it'}</h4><ol class="actions">${acts}</ol>` : ''}
-    ${brief.outcome ? `<p class="outcome">${isThreat ? 'Damage limited' : 'Expected upside'}: ${cite(brief.outcome, sources)}</p>` : ''}
+    ${brief.outcome ? `<p class="outcome">${isThreat ? 'Damage limited' : 'Expected upside'}: ${cite(stripOutcomeLabel(brief.outcome), sources)}</p>` : ''}
     ${brief.social_post ? `<h4>Ready-to-post copy</h4><div class="social">${esc(brief.social_post)}</div>` : ''}
     ${sources && sources.length ? `<h4>Sources</h4>${renderSources(sources)}` : ''}
   </div>`;
@@ -328,3 +328,9 @@ else {
   await loadAll();
   if (document.visibilityState === 'visible') startAuto();
 }
+
+// Helpers: the page adds the 'Damage limited' / 'Expected upside' label itself, so drop it if the text repeats it.
+function stripOutcomeLabel(t) { return String(t || '').replace(/^\s*(damage limited|expected upside)\s*:\s*/i, ''); }
+function plural(n, one, many) { return `${n} ${n === 1 ? one : many}`; }
+// Deadlines are free text ('Dec 20', 'before Christmas', 'within 7 days'): only add 'by' when it reads naturally.
+function deadlineText(d) { d = String(d || '').trim(); return /^(by|before|after|within|this|next|today|tonight|tomorrow|end|check|asap|ongoing)\b/i.test(d) ? d : `by ${d}`; }
