@@ -6,7 +6,7 @@ import MapKey from './MapKey.jsx';
 import { useTurfStore } from '../state/useTurfStore.js';
 
 // All 2D UI. Knows nothing about three.js: it reads and writes the store only.
-export default function Overlay({ webgl }) {
+export default function Overlay({ webgl, mapMode }) {
   const selectedId = useTurfStore((s) => s.selectedId);
   const sample = useTurfStore((s) => s.sample);
   return (
@@ -18,18 +18,18 @@ export default function Overlay({ webgl }) {
         </div>
       )}
       <div className="flex min-h-0 flex-1 gap-4 p-4">
-        <aside className="pointer-events-auto flex w-[380px] shrink-0 flex-col gap-3 max-md:w-full">
+        <aside data-panel="left" className="pointer-events-auto flex w-[380px] shrink-0 flex-col gap-3 max-md:w-full">
           <HealthPanel />
           <EventList />
         </aside>
         <div className="flex-1" />
         {selectedId && (
-          <aside className="pointer-events-auto w-[400px] shrink-0 max-lg:absolute max-lg:inset-x-4 max-lg:bottom-4 max-lg:top-auto max-lg:w-auto max-lg:max-h-[60%]">
+          <aside data-panel="right" className="pointer-events-auto w-[400px] shrink-0 max-lg:absolute max-lg:inset-x-4 max-lg:bottom-4 max-lg:top-auto max-lg:w-auto max-lg:max-h-[60%]">
             <EventDetail />
           </aside>
         )}
       </div>
-      {webgl && <MapKey />}
+      {webgl && <MapKey mapMode={mapMode} />}
     </div>
   );
 }

@@ -31,7 +31,7 @@ export default function App() {
 
       {/* Layer 1: 2D. pointer-events-none on the wrapper so empty space falls through to the canvas. */}
       <div className="pointer-events-none absolute inset-0">
-        {status === 'ready' ? <Overlay webgl={webgl} /> : <Gate />}
+        {status === 'ready' ? <Overlay webgl={webgl} mapMode={!diorama} /> : <Gate />}
       </div>
 
     </div>
