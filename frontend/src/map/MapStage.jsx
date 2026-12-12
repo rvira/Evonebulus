@@ -14,9 +14,9 @@ import { BUILDING_LAYER_ID, loadMapStyle } from './style.ts';
 import { buildRoadTrips, loopTrips, whenMapIdle } from './roadTrips.js';
 
 const CENTER = [-117.84, 33.683];
-const METERS_PER_UNIT = 150; // schematic scene unit -> meters
-const MIN_GAP_M = 760;       // events never closer than this
-const SHOP_GAP_M = 420;      // and never closer than this to the shop
+const METERS_PER_UNIT = 95;  // schematic scene unit -> meters
+const MIN_GAP_M = 450;       // events never closer than this
+const SHOP_GAP_M = 280;      // and never closer than this to the shop
 const M_PER_DEG = 111320;
 const SRC = 'turf-events';
 const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
@@ -36,11 +36,11 @@ const NONE = 'rgba(0,0,0,0)';
 
 const regionLayers = (beforeId) => [
   // soft outer haze
-  { id: 'evt-halo', paint: { 'circle-radius': radius(1.7), 'circle-color': ['get', 'color'], 'circle-blur': 1, 'circle-opacity': byScore(0.06, 0.2) } },
+  { id: 'evt-halo', paint: { 'circle-radius': radius(2), 'circle-color': ['get', 'color'], 'circle-blur': 1, 'circle-opacity': byScore(0.24, 0.2) } },
   // bright center fading outward
-  { id: 'evt-core', paint: { 'circle-radius': radius(1), 'circle-color': ['get', 'color'], 'circle-blur': 0.9, 'circle-opacity': byScore(0.25, 0.5) } },
+  { id: 'evt-core', paint: { 'circle-radius': radius(1), 'circle-color': ['get', 'color'], 'circle-blur': 0.9, 'circle-opacity': byScore(0.55, 0.4) } },
   // thin outline ring
-  { id: 'evt-ring', paint: { 'circle-radius': radius(1), 'circle-color': NONE, 'circle-stroke-color': ['get', 'color'], 'circle-stroke-width': 1.2, 'circle-stroke-opacity': byScore(0.35, 0.5) } },
+  { id: 'evt-ring', paint: { 'circle-radius': radius(1), 'circle-color': NONE, 'circle-stroke-color': ['get', 'color'], 'circle-stroke-width': 1.2, 'circle-stroke-opacity': byScore(0.5, 0.4) } },
   // expanding ripple, animated from the render loop
   { id: 'evt-pulse', paint: { 'circle-radius': radius(1), 'circle-color': NONE, 'circle-stroke-color': ['get', 'color'], 'circle-stroke-width': 1, 'circle-stroke-opacity': 0 } },
   // hover / selected
@@ -70,7 +70,7 @@ export default function MapStage() {
     return pins.map((p, i) => {
       const score = scores.get(p.id);
       return {
-        id: p.id, score, r: 150 + 280 * score,
+        id: p.id, score, r: 170 + 130 * score,
         color: p.direction === 'threat' ? PALETTE.threat : PALETTE.opportunity,
         position: [CENTER[0] + meters[i][0] / (M_PER_DEG * Math.cos((CENTER[1] * Math.PI) / 180)), CENTER[1] + meters[i][1] / M_PER_DEG],
       };
@@ -88,7 +88,7 @@ export default function MapStage() {
   });
 
   useEffect(() => {
-    const map = new maplibregl.Map({ container: el.current, center: CENTER, zoom: 13.8, pitch: 60, bearing: -35, style: { version: 8, sources: {}, layers: [] }, attributionControl: { compact: true } });
+    const map = new maplibregl.Map({ container: el.current, center: CENTER, zoom: 14.2, pitch: 60, bearing: -35, style: { version: 8, sources: {}, layers: [] }, attributionControl: { compact: true } });
     mapRef.current = map;
     const state = live.current;
     const scene = { sets: [], reveal: 0, nextId: 0, token: 0, time: 0 };
