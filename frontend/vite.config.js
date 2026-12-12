@@ -8,6 +8,8 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   base: '/turf/',
   plugins: [react(), tailwindcss()],
+  resolve: { dedupe: ['@deck.gl/core', '@luma.gl/core'] },
+  optimizeDeps: { include: ['@deck.gl/core', '@deck.gl/layers', '@deck.gl/maplibre'] },
   server: {
     port: 5173,
     proxy: { '/api': { target: 'http://localhost:3000', changeOrigin: false } },
