@@ -11,9 +11,10 @@ import { layoutPins } from '../lib/layout.js';
 import { assignScores, spreadPoints } from '../lib/mapGeo.js';
 import { PALETTE } from '../lib/palette.js';
 import { BUILDING_LAYER_ID, loadMapStyle } from './style.ts';
+import { SHOP, EVENT_PLACES } from './places.js';
 import { buildRoadTrips, loopTrips, whenMapIdle } from './roadTrips.js';
 
-const CENTER = [-117.84, 33.683];
+const CENTER = SHOP;
 const METERS_PER_UNIT = 95;  // schematic scene unit -> meters
 const MIN_GAP_M = 450;       // events never closer than this
 const SHOP_GAP_M = 280;      // and never closer than this to the shop
@@ -66,13 +67,19 @@ export default function MapStage() {
   const points = useMemo(() => {
     const pins = layoutPins(changes);
     const scores = assignScores(changes);
-    const meters = spreadPoints(pins.map((p) => [p.position[0] * METERS_PER_UNIT, -p.position[2] * METERS_PER_UNIT]), MIN_GAP_M, SHOP_GAP_M); // z+ is south
+    const cosLat = Math.cos((CENTER[1] * Math.PI) / 180);
+    const real = pins.map((p) => EVENT_PLACES[p.id]);
+    const meters = spreadPoints(
+      pins.map((p, i) => (real[i]
+        ? [(real[i][0] - CENTER[0]) * M_PER_DEG * cosLat, (real[i][1] - CENTER[1]) * M_PER_DEG]
+        : [p.position[0] * METERS_PER_UNIT, -p.position[2] * METERS_PER_UNIT])), // z+ is south
+      MIN_GAP_M, SHOP_GAP_M, real.map(Boolean));
     return pins.map((p, i) => {
       const score = scores.get(p.id);
       return {
-        id: p.id, score, r: 170 + 130 * score,
+        id: p.id, score, r: 110 + 80 * score,
         color: p.direction === 'threat' ? PALETTE.threat : PALETTE.opportunity,
-        position: [CENTER[0] + meters[i][0] / (M_PER_DEG * Math.cos((CENTER[1] * Math.PI) / 180)), CENTER[1] + meters[i][1] / M_PER_DEG],
+        position: real[i] || [CENTER[0] + meters[i][0] / (M_PER_DEG * cosLat), CENTER[1] + meters[i][1] / M_PER_DEG],
       };
     });
   }, [changes]);

@@ -33,21 +33,23 @@ export function assignScores(changes) {
 
 // Push overlapping points apart (and away from the origin, where the shop is).
 // Positions are [x, y] in meters; deterministic, input order decides ties.
-export function spreadPoints(points, minGap, shopGap) {
+// `pinned[i]` true keeps point i where it is (a real location); others move around it.
+export function spreadPoints(points, minGap, shopGap, pinned = []) {
   const p = points.map((q) => [q[0], q[1]]);
   for (let iter = 0; iter < 80; iter++) {
     let moved = false;
     for (let i = 0; i < p.length; i++) {
       const d0 = Math.hypot(p[i][0], p[i][1]) || 1e-6;
-      if (d0 < shopGap) { const k = shopGap / d0; p[i][0] *= k; p[i][1] *= k; moved = true; }
+      if (!pinned[i] && d0 < shopGap) { const k = shopGap / d0; p[i][0] *= k; p[i][1] *= k; moved = true; }
       for (let j = i + 1; j < p.length; j++) {
         let dx = p[j][0] - p[i][0], dy = p[j][1] - p[i][1];
         let d = Math.hypot(dx, dy);
         if (d >= minGap) continue;
         if (d < 1e-6) { dx = 1; dy = 0; d = 1; }
-        const push = (minGap - d) / 2 + 0.5;
-        p[i][0] -= (dx / d) * push; p[i][1] -= (dy / d) * push;
-        p[j][0] += (dx / d) * push; p[j][1] += (dy / d) * push;
+        if (pinned[i] && pinned[j]) continue;
+        const push = (pinned[i] || pinned[j] ? minGap - d : (minGap - d) / 2) + 0.5;
+        if (!pinned[i]) { p[i][0] -= (dx / d) * push; p[i][1] -= (dy / d) * push; }
+        if (!pinned[j]) { p[j][0] += (dx / d) * push; p[j][1] += (dy / d) * push; }
         moved = true;
       }
     }

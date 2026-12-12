@@ -27,3 +27,10 @@ test('spreadPoints separates overlapping points and clears the shop', () => {
     for (let j = i + 1; j < out.length; j++) assert.ok(Math.hypot(out[i][0] - out[j][0], out[i][1] - out[j][1]) >= 299);
   }
 });
+
+test('spreadPoints keeps pinned points and moves the others away from them', () => {
+  const out = spreadPoints([[150, 0], [160, 10], [0, 700]], 450, 280, [true, false, false]);
+  assert.deepEqual(out[0], [150, 0]);
+  assert.ok(Math.hypot(out[1][0] - 150, out[1][1]) >= 449);
+  assert.ok(Math.hypot(out[1][0], out[1][1]) >= 279);
+});
