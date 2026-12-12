@@ -50,6 +50,10 @@
       err.classList.add('hidden');
       try { go(await api('/api/login', { method: 'POST', body: { demo: true } })); } catch (e) { fail(e); }
     });
+    document.getElementById('demoRetailBtn').addEventListener('click', async () => {
+      err.classList.add('hidden');
+      try { go(await api('/api/login', { method: 'POST', body: { demo: 'retail' } })); } catch (e) { fail(e); }
+    });
   </script>
 </body>
 </html>
