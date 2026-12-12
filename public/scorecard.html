@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home Turf · Market scorecard</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a href="/dashboard">Home Turf</a> <span class="biz" id="bizName">· Market scorecard</span></div>
+    <div class="spacer"></div>
+    <span id="updated" class="meta"></span>
+    <div class="more">
+      <button id="moreBtn" class="btn">More ▾</button>
+      <div id="moreMenu" class="more-menu">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/plan">Battle plan</a>
+        <a href="/sources">Data sources</a>
+        <a href="#" id="logoutLink">Log out</a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="err" class="error-box hidden"></div>
+    <section class="card">
+      <h2>Local market scorecard</h2>
+      <div id="tiles"><span class="spinner"></span>Loading…</div>
+    </section>
+    <section class="card" id="srcCard">
+      <h2>Sources</h2>
+      <div id="sources"></div>
+    </section>
+    <section class="card">
+      <h2>What Home Turf can't see</h2>
+      <p class="muted">Tavily only reaches the public, indexable web. These are <b>not available</b>, and we won't guess at them:</p>
+      <ul class="plan-list">
+        <li>Discord servers</li>
+        <li>Private Facebook groups</li>
+        <li>Nextdoor (requires login)</li>
+        <li>Instagram content behind login</li>
+        <li>Real-time foot traffic or point-of-sale data</li>
+      </ul>
+    </section>
+  </main>
+  <script type="module">
+    import { api, timeAgo, errMsg, requireUser, wireMoreMenu, renderScorecard, renderSources } from '/app.js';
+    const $ = (id) => document.getElementById(id);
+    wireMoreMenu();
+    const me = await requireUser();
+    if (!me.business) location.href = '/setup';
+    $('bizName').textContent = `· Market scorecard · ${me.business.name}, ${me.business.city}`;
+    try {
+      const r = await api('/api/plan');
+      if (!r.plan || !r.plan.scorecard || !r.plan.scorecard.length) {
+        $('tiles').innerHTML = '<p class="muted">No scorecard yet. <a href="/plan">Generate your battle plan</a> to build it.</p>';
+        $('srcCard').classList.add('hidden');
+      } else {
+        $('tiles').innerHTML = renderScorecard(r.plan.scorecard, r.sources);
+        $('sources').innerHTML = renderSources(r.sources);
+        $('updated').textContent = r.updated_at ? `Updated ${timeAgo(r.updated_at)}` : '';
+      }
+    } catch (e) {
+      $('err').textContent = errMsg(e); $('err').classList.remove('hidden');
+      $('tiles').innerHTML = '';
+    }
+  </script>
+</body>
+</html>

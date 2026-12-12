@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home Turf · Data sources</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a href="/dashboard">Home Turf</a> <span class="biz">· Data sources</span></div>
+    <div class="spacer"></div>
+    <button id="kbRefresh" class="btn">Refresh knowledge base</button>
+    <div class="more">
+      <button id="moreBtn" class="btn">More ▾</button>
+      <div id="moreMenu" class="more-menu">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/plan">Battle plan</a>
+        <a href="/scorecard">Market scorecard</a>
+        <a href="#" id="logoutLink">Log out</a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="err" class="error-box hidden"></div>
+    <section class="card">
+      <h2>Knowledge base</h2>
+      <p><span id="kbBadge" class="kb-badge">Loading…</span></p>
+      <div id="industries" class="small muted"></div>
+    </section>
+    <section class="card">
+      <h2>Last refresh of your intel</h2>
+      <div id="lastRefresh" class="muted">Loading…</div>
+    </section>
+    <section id="kbFeedCard" class="card hidden">
+      <h2>Knowledge base refresh <span id="spin"></span></h2>
+      <ul id="kbFeed" class="feed"></ul>
+    </section>
+    <section class="card">
+      <h2 id="entriesTitle">What's new this week</h2>
+      <div id="entries"><span class="spinner"></span>Loading…</div>
+    </section>
+  </main>
+  <script type="module">
+    import { api, streamNdjson, esc, timeAgo, fmtDate, errMsg, requireUser, wireMoreMenu, feedItem, hostOf } from '/app.js';
+    const $ = (id) => document.getElementById(id);
+    wireMoreMenu();
+    const me = await requireUser();
+    const industry = (me.business && me.business.type) || 'restaurant';
+    function showErr(e) { $('err').textContent = errMsg(e); $('err').classList.remove('hidden'); }
+
+    function fmtWhen(iso) {
+      if (!iso) return 'never';
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return iso;
+      const today = new Date().toDateString() === d.toDateString();
+      return `${today ? 'today' : d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}, ${d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}`;
+    }
+
+    async function load() {
+      try {
+        const [ind, kb, h] = await Promise.all([
+          api('/api/kb').catch(() => ({ industries: [] })),
+          api(`/api/kb?industry=${encodeURIComponent(industry)}`),
+          api('/api/health').catch(() => null),
+        ]);
+        $('kbBadge').textContent = `Knowledge base updated ${fmtWhen(kb.updated_at)}, ${kb.count ?? (kb.entries || []).length} items`;
+        $('industries').innerHTML = (ind.industries || []).map((i) => `${esc(i.name || i.id)}: ${esc(i.count)} items, updated ${esc(timeAgo(i.updated_at))}`).join(' · ');
+        $('entriesTitle').textContent = `What's new: ${industry === 'retail' ? 'Retail' : 'Restaurants'}`;
+        const entries = kb.entries || [];
+        $('entries').innerHTML = entries.length ? entries.map((e) => `
+          <div class="kb-entry">
+            <div><a href="${esc(e.url)}" target="_blank" rel="noopener"><b>${esc(e.title)}</b></a> <span class="chip">${esc(e.topic || '')}</span>${e.city ? ` <span class="chip">${esc(e.city)}</span>` : ''}</div>
+            <div>${esc(e.summary || '')}</div>
+            <div class="small muted">${esc(hostOf(e.url))}${e.published ? ` · published ${esc(fmtDate(e.published))}` : ''} · fetched ${esc(timeAgo(e.fetched_at))}</div>
+          </div>`).join('') : '<p class="muted">No knowledge base entries yet. Run a refresh.</p>';
+        if (h) {
+          const lr = h.last_refresh;
+          $('lastRefresh').innerHTML = lr
+            ? `${esc(lr.mode || '')} refresh ${esc(timeAgo(lr.at))}: ${esc(lr.message || '')}<br><span class="small">Tavily searches today: ${esc(h.searches_today ?? 0)}${h.auto_paused ? ' · auto-refresh paused for today' : ''}</span>`
+            : 'Your intel has not been refreshed yet.';
+        }
+      } catch (e) { showErr(e); }
+    }
+    await load();
+
+    $('kbRefresh').addEventListener('click', async () => {
+      $('err').classList.add('hidden');
+      $('kbRefresh').disabled = true;
+      $('kbFeedCard').classList.remove('hidden');
+      $('kbFeed').innerHTML = '';
+      $('spin').innerHTML = '<span class="spinner"></span>';
+      try {
+        await streamNdjson('/api/kb/refresh', { method: 'POST' }, (ev) => {
+          let li = feedItem(ev);
+          if (!li && ev.type === 'result') {
+            li = document.createElement('li');
+            li.textContent = '✓ ' + (ev.message || 'Done');
+          }
+          if (li) $('kbFeed').appendChild(li);
+        });
+        await load();
+      } catch (e) { showErr(e); }
+      finally { $('kbRefresh').disabled = false; $('spin').innerHTML = ''; }
+    });
+  </script>
+</body>
+</html>
