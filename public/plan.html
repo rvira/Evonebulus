@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home Turf · Battle plan</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a href="/dashboard">Home Turf</a> <span class="biz" id="bizName">· Battle plan</span></div>
+    <div class="spacer"></div>
+    <span id="updated" class="meta"></span>
+    <button id="runBtn" class="btn-primary">Generate full battle plan</button>
+    <div class="more">
+      <button id="moreBtn" class="btn">More ▾</button>
+      <div id="moreMenu" class="more-menu">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/scorecard">Market scorecard</a>
+        <a href="/sources">Data sources</a>
+        <a href="#" id="logoutLink">Log out</a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="err" class="error-box hidden"></div>
+    <section id="feedCard" class="card hidden">
+      <h2>Agent research <span id="spin"></span></h2>
+      <ul id="feed" class="feed"></ul>
+    </section>
+    <div id="plan"><p class="muted"><span class="spinner"></span>Loading…</p></div>
+  </main>
+  <script type="module">
+    import { api, streamNdjson, esc, cite, citeList, timeAgo, errMsg, requireUser, wireMoreMenu, feedItem, renderScorecard, renderSources } from '/app.js';
+    const $ = (id) => document.getElementById(id);
+    wireMoreMenu();
+    const me = await requireUser();
+    if (!me.business) location.href = '/setup';
+    $('bizName').textContent = `· Battle plan · ${me.business.name}, ${me.business.city}`;
+
+    function list(items, fn) {
+      if (!items || !items.length) return '<p class="muted">Nothing found with enough evidence.</p>';
+      return `<ul class="plan-list">${items.map(fn).join('')}</ul>`;
+    }
+    function section(title, body) { return `<section class="card"><h2>${title}</h2>${body}</section>`; }
+
+    function renderPlan(plan, sources, updatedAt) {
+      if (!plan) {
+        $('plan').innerHTML = `<div class="card empty-state"><p>No battle plan yet. Click <b>Generate full battle plan</b>: a Claude agent will choose its own Tavily searches, read pages to verify, and write a cited plan in about 90 seconds.</p></div>`;
+        return;
+      }
+      $('runBtn').textContent = 'Regenerate';
+      $('updated').textContent = updatedAt ? `Updated ${timeAgo(updatedAt)}` : '';
+      const s = sources || [];
+      $('plan').innerHTML = [
+        section('Local market scorecard', renderScorecard(plan.scorecard, s)),
+        `<section class="card"><h2>Headline</h2><p class="plan-headline">${cite(plan.headline || '', s)}</p>${plan.evidence_note ? `<p class="note-box">${cite(plan.evidence_note, s)}</p>` : ''}</section>`,
+        section("Chains you're up against", list(plan.chains, (c) => `<li><b>${esc(c.name)}</b>${c.location ? ` · ${esc(c.location)}` : ''}<br>${cite(c.positioning || '', s)} ${citeList(c.sources, s)}</li>`)),
+        section("Where they're weak", list(plan.weaknesses, (w) => `<li><b>${esc(w.theme)}</b>: ${cite(w.detail || '', s)} ${citeList(w.sources, s)}</li>`)),
+        section('Your edge', list(plan.edge, (e) => `<li><b>${esc(e.strength)}</b>: ${cite(e.detail || '', s)} ${citeList(e.sources, s)}</li>`)),
+        section('Moves this month', `<ol class="plan-list">${(plan.moves || []).map((m) => `<li><b>${cite(m.action || '', s)}</b> ${citeList(m.sources, s)}<br>${cite(m.why || '', s)}<div class="act-meta">Effort: ${esc(m.effort || '?')}${m.deadline ? ` · by ${esc(m.deadline)}` : ''}</div></li>`).join('') || '<li class="muted">No moves.</li>'}</ol>`),
+        section('Programs to tap', list(plan.programs, (p) => `<li><b>${esc(p.name)}</b>${p.contact ? ` · Contact: ${esc(p.contact)}` : ''}<br>${cite(p.detail || '', s)} ${citeList(p.sources, s)}</li>`)),
+        plan.social_posts && plan.social_posts.length ? section('Ready-to-post social copy', plan.social_posts.map((p) => `<div class="note-box" style="white-space:pre-wrap">${esc(p)}</div>`).join('')) : '',
+        section('Sources', renderSources(s) || '<p class="muted">No sources.</p>'),
+      ].join('');
+    }
+
+    try {
+      const r = await api('/api/plan');
+      renderPlan(r.plan, r.sources, r.updated_at);
+    } catch (e) {
+      $('err').textContent = errMsg(e); $('err').classList.remove('hidden');
+      renderPlan(null);
+    }
+
+    $('runBtn').addEventListener('click', async () => {
+      $('err').classList.add('hidden');
+      $('runBtn').disabled = true;
+      $('feedCard').classList.remove('hidden');
+      $('feed').innerHTML = '';
+      $('spin').innerHTML = '<span class="spinner"></span>';
+      try {
+        await streamNdjson('/api/plan?run=1', {}, (ev) => {
+          if (ev.type === 'plan') renderPlan(ev.plan, ev.sources, new Date().toISOString());
+          else {
+            const li = feedItem(ev);
+            if (li) $('feed').appendChild(li);
+          }
+        });
+      } catch (e) {
+        $('err').textContent = errMsg(e); $('err').classList.remove('hidden');
+      } finally {
+        $('runBtn').disabled = false;
+        $('spin').innerHTML = '';
+      }
+    });
+  </script>
+</body>
+</html>

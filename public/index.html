@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home Turf · Log in</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="auth-page">
+    <div class="card auth-card">
+      <h1>Home Turf</h1>
+      <p class="tag">Chains have marketing teams. Local shops have Home Turf.</p>
+      <form id="loginForm">
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" required>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password">
+        <div class="auth-actions">
+          <button type="submit" class="btn-primary">Log in</button>
+        </div>
+      </form>
+      <div class="divider">or</div>
+      <button id="demoBtn" class="btn" style="width:100%">Demo login · Kéan Coffee, Tustin</button>
+      <div id="err" class="error-box hidden"></div>
+      <p class="muted small" style="margin-top:16px">Placeholder login for the hackathon demo: any username and password works. Not real security.</p>
+    </div>
+  </main>
+  <script type="module">
+    import { api, errMsg } from '/app.js';
+    const err = document.getElementById('err');
+    function go(r) { location.href = r && r.has_business ? '/dashboard' : '/setup'; }
+    function fail(e) { err.textContent = errMsg(e); err.classList.remove('hidden'); }
+
+    // Already logged in? Skip the form.
+    api('/api/me').then((me) => { location.href = me.business ? '/dashboard' : '/setup'; }).catch(() => {});
+
+    document.getElementById('loginForm').addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      err.classList.add('hidden');
+      try {
+        go(await api('/api/login', { method: 'POST', body: {
+          username: document.getElementById('username').value.trim(),
+          password: document.getElementById('password').value,
+        } }));
+      } catch (e) { fail(e); }
+    });
+    document.getElementById('demoBtn').addEventListener('click', async () => {
+      err.classList.add('hidden');
+      try { go(await api('/api/login', { method: 'POST', body: { demo: true } })); } catch (e) { fail(e); }
+    });
+  </script>
+</body>
+</html>

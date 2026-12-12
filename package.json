@@ -1,0 +1,13 @@
+{
+  "name": "home-turf",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Home Turf: Claude + Tavily battle plans for OC independents competing with chains",
+  "type": "module",
+  "engines": { "node": ">=20.6" },
+  "scripts": {
+    "dev": "node --env-file=.env dev-server.js",
+    "test": "node --test test/*.test.js",
+    "refresh-kb": "node --env-file=.env scripts/refresh-kb.js"
+  }
+}

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home Turf · Set up your business</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a href="/">Home Turf</a> <span class="biz">· Set up your business</span></div>
+    <div class="spacer"></div>
+    <button id="logoutBtn" class="btn">Log out</button>
+  </header>
+  <main class="wrap" style="max-width:620px">
+    <div class="card">
+      <h2>Your business</h2>
+      <p class="muted">For independent Orange County retail stores and restaurants (including cafes) competing with chains.</p>
+      <form id="findForm">
+        <label for="name">Business name</label>
+        <input id="name" required placeholder="Kéan Coffee">
+        <label for="city">OC city</label>
+        <input id="city" required placeholder="Tustin">
+        <label for="url">Website or Yelp/Google link (optional)</label>
+        <input id="url" placeholder="https://…">
+        <div style="margin-top:16px"><button class="btn-primary" type="submit" id="findBtn">Find my business</button></div>
+      </form>
+      <div id="err" class="error-box hidden"></div>
+    </div>
+
+    <div id="confirm" class="card confirm-card hidden">
+      <h2>Is this you?</h2>
+      <div id="scope" class="error-box hidden">Home Turf only supports retail stores and restaurants. If this is wrong, correct the type below.</div>
+      <label for="cName">Name</label>
+      <input id="cName">
+      <div class="row">
+        <div>
+          <label for="cType">Type</label>
+          <select id="cType">
+            <option value="restaurant">Restaurant (incl. cafe, food &amp; drink)</option>
+            <option value="retail">Retail</option>
+            <option value="other">Other (not supported)</option>
+          </select>
+        </div>
+        <div>
+          <label for="cCategory">Category</label>
+          <input id="cCategory" placeholder="coffee, books, hardware…">
+        </div>
+      </div>
+      <label for="cAddress">Address</label>
+      <input id="cAddress">
+      <p class="small muted" id="cMeta"></p>
+      <p id="cSummary" class="small"></p>
+      <div style="display:flex;gap:10px;margin-top:14px">
+        <button class="btn-primary" id="thatsMe">That's me</button>
+        <button class="btn" id="retry">Search again</button>
+      </div>
+      <div id="err2" class="error-box hidden"></div>
+    </div>
+  </main>
+  <script type="module">
+    import { api, errMsg, esc, requireUser, logout } from '/app.js';
+    const $ = (id) => document.getElementById(id);
+    let candidate = null;
+
+    const me = await requireUser();
+    if (me.business) {
+      $('name').value = me.business.name || '';
+      $('city').value = me.business.city || '';
+      $('url').value = me.business.website || '';
+    }
+    $('logoutBtn').addEventListener('click', logout);
+
+    function showErr(el, e) { el.textContent = errMsg(e); el.classList.remove('hidden'); }
+    function updateScope() { $('scope').classList.toggle('hidden', $('cType').value !== 'other'); }
+    $('cType').addEventListener('change', updateScope);
+
+    $('findForm').addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      $('err').classList.add('hidden');
+      $('findBtn').disabled = true;
+      $('findBtn').innerHTML = '<span class="spinner"></span>Searching…';
+      try {
+        const r = await api('/api/lookup', { method: 'POST', body: {
+          name: $('name').value.trim(), city: $('city').value.trim(), url: $('url').value.trim() || undefined,
+        } });
+        candidate = r.candidate || {};
+        $('cName').value = candidate.name || $('name').value;
+        $('cType').value = ['retail', 'restaurant'].includes(candidate.type) ? candidate.type : 'other';
+        $('cCategory').value = candidate.category || '';
+        $('cAddress').value = candidate.address || '';
+        const bits = [];
+        if (candidate.rating) bits.push(`Rating ${esc(candidate.rating)}`);
+        if (candidate.source_url) bits.push(`<a href="${esc(candidate.source_url)}" target="_blank" rel="noopener">source</a>`);
+        $('cMeta').innerHTML = bits.join(' · ');
+        $('cSummary').textContent = candidate.summary || '';
+        updateScope();
+        if (candidate.in_scope === false) $('scope').classList.remove('hidden');
+        $('confirm').classList.remove('hidden');
+        $('confirm').scrollIntoView({ behavior: 'smooth' });
+      } catch (e) { showErr($('err'), e); }
+      finally { $('findBtn').disabled = false; $('findBtn').textContent = 'Find my business'; }
+    });
+
+    $('retry').addEventListener('click', () => { $('confirm').classList.add('hidden'); $('name').focus(); });
+
+    $('thatsMe').addEventListener('click', async () => {
+      $('err2').classList.add('hidden');
+      const type = $('cType').value;
+      if (type === 'other') { showErr($('err2'), { message: 'Home Turf only supports retail stores and restaurants.' }); return; }
+      try {
+        await api('/api/business', { method: 'PUT', body: {
+          name: $('cName').value.trim(),
+          city: $('city').value.trim(),
+          type,
+          category: $('cCategory').value.trim(),
+          address: $('cAddress').value.trim(),
+          rating: candidate && candidate.rating,
+          source_url: candidate && candidate.source_url,
+          website: $('url').value.trim() || undefined,
+        } });
+        location.href = '/dashboard';
+      } catch (e) { showErr($('err2'), e); }
+    });
+  </script>
+</body>
+</html>

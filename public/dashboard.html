@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home Turf · Dashboard</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a href="/dashboard">Home Turf</a> <span class="biz" id="bizName"></span></div>
+    <div class="spacer"></div>
+    <span id="autoSpin" class="meta hidden"><span class="spinner"></span>Checking for updates…</span>
+    <span id="paused" class="paused hidden">Auto-refresh paused for today</span>
+    <span id="lastRef" class="meta"></span>
+    <button id="refreshBtn" class="btn-primary hidden">Refresh my intel</button>
+    <div class="more">
+      <button id="moreBtn" class="btn">More ▾</button>
+      <div id="moreMenu" class="more-menu">
+        <a href="/plan">Battle plan</a>
+        <a href="/scorecard">Market scorecard</a>
+        <a href="/sources">Data sources</a>
+        <a href="/setup">Edit business</a>
+        <a href="#" id="logoutLink">Log out</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="err" class="error-box hidden"></div>
+
+    <section id="healthCard" class="card">
+      <h2>Business health</h2>
+      <div id="healthBody"><span class="spinner"></span>Loading…</div>
+    </section>
+    <div id="progress" class="progress-line"></div>
+
+    <section id="emptyCard" class="card empty-state hidden">
+      <button id="generateBtn" class="btn-primary btn-big">Generate my intel</button>
+      <p id="emptyText"></p>
+    </section>
+
+    <section id="eventsCard" class="card hidden">
+      <div class="list-head">
+        <h2 style="margin:0">What's happening <span style="text-transform:none;letter-spacing:0;font-weight:400">(highest priority first)</span></h2>
+        <button id="filterToggle" class="btn-link small">Filter</button>
+      </div>
+      <div id="filters" class="filters hidden">
+        <select id="fDir"><option value="">All directions</option><option value="threat">Threats</option><option value="opportunity">Opportunities</option></select>
+        <select id="fMag"><option value="">All magnitudes</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select>
+        <select id="fType"><option value="">All types</option></select>
+        <select id="fDays"><option value="30">Last 30 days</option><option value="7">Last 7 days</option><option value="90">Last 90 days</option></select>
+      </div>
+      <ul id="events" class="events"></ul>
+      <div class="show-more"><button id="showMore" class="btn-link hidden">Show more</button></div>
+      <p id="noMatch" class="muted hidden">No events match these filters.</p>
+    </section>
+  </main>
+
+  <div id="backdrop" class="drawer-backdrop"></div>
+  <aside id="drawer" class="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h3 id="drawerTitle">How should I react?</h3>
+      <button id="drawerClose" class="btn">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <script type="module" src="/dashboard.js"></script>
+</body>
+</html>

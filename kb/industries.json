@@ -1,0 +1,30 @@
+[
+  {
+    "id": "restaurant",
+    "name": "Restaurant & cafe",
+    "categories": ["coffee", "cafe", "fast casual", "bakery", "boba", "pizza", "mexican", "asian"],
+    "chains": ["Starbucks", "Chipotle", "Panera", "Dutch Bros", "McDonald's", "Sweetgreen"],
+    "topics": {
+      "chain_move": { "query": "Starbucks OR Chipotle OR Dutch Bros Orange County opening closing price increase", "topic": "news", "time_range": "week" },
+      "local_event": { "query": "Orange County farmers market food festival small business event this month", "time_range": "month" },
+      "program": { "query": "Orange County small business grant restaurant 2026", "time_range": "month" },
+      "competitor_opening": { "query": "Orange County new restaurant cafe now open OR closing", "topic": "news", "time_range": "week" },
+      "local_buzz": { "query": "Orange County best local coffee cafe restaurant", "include_domains": ["reddit.com"], "time_range": "month" },
+      "regulation": { "query": "California restaurant new law 2026 minimum wage health code", "topic": "news", "time_range": "month" }
+    }
+  },
+  {
+    "id": "retail",
+    "name": "Retail",
+    "categories": ["books", "hardware", "gifts", "apparel", "toys", "home goods"],
+    "chains": ["Target", "Barnes & Noble", "Walmart", "Home Depot", "Amazon"],
+    "topics": {
+      "chain_move": { "query": "Target OR Barnes & Noble OR Walmart Orange County store opening closing", "topic": "news", "time_range": "week" },
+      "local_event": { "query": "Orange County shop local holiday market pop-up makers market this month", "time_range": "month" },
+      "program": { "query": "Orange County small business grant retail storefront facade 2026", "time_range": "month" },
+      "competitor_opening": { "query": "Orange County new store now open OR closing retail", "topic": "news", "time_range": "week" },
+      "local_buzz": { "query": "Orange County local independent shop recommendations", "include_domains": ["reddit.com"], "time_range": "month" },
+      "regulation": { "query": "California retail new law 2026 minimum wage sales tax", "topic": "news", "time_range": "month" }
+    }
+  }
+]
