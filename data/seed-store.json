@@ -7,10 +7,51 @@
       "type": "restaurant",
       "category": "coffee",
       "address": "13681 Newport Ave, Tustin, CA 92780",
-      "rating": "",
-      "source_url": "",
-      "website": "",
-      "chains": ["Starbucks", "Dutch Bros", "Philz Coffee"]
+      "rating": "1,768 Yelp reviews",
+      "source_url": "https://www.yelp.com/biz/kean-coffee-artisan-roasters-tustin-3",
+      "website": "https://keancoffee.com",
+      "chains": [
+        "Starbucks",
+        "Dutch Bros",
+        "Philz Coffee"
+      ]
     }
+  },
+  "health:demo": {
+    "status": "stable",
+    "qualifier": "under some pressure",
+    "summary": "Your Yelp page shows 1,768 reviews [1], a loyal base no newcomer can match yet. But Da Vien Coffee opened on Newport Ave on Nov 21 [2] and Dutch Bros is coming to 1819 N. Tustin Ave [3]. The weekly Sunday farmers market at The District is your nearest chance to win new customers [4].",
+    "top_action": {
+      "text": "Lock in regulars this weekend before Da Vien's opening buzz pulls them down the street.",
+      "change_id": "chg_b357f4cff79e"
+    },
+    "counts": {
+      "high_threats": 1,
+      "high_opps": 0,
+      "total": 10
+    },
+    "sources": [
+      {
+        "n": 1,
+        "title": "Kean Coffee Artisan Roasters (Yelp)",
+        "url": "https://www.yelp.com/biz/kean-coffee-artisan-roasters-tustin-3"
+      },
+      {
+        "n": 2,
+        "title": "Da Vien Tustin Is NOW OPEN",
+        "url": "https://www.facebook.com/DaVienCafe/videos/da-vien-tustin-is-now-open/1447803927531773"
+      },
+      {
+        "n": 3,
+        "title": "Dutch Bros expected to open Santa Ana location",
+        "url": "https://newsantaana.com/dutch-bros-expected-to-open-santa-ana-location-before-years-end"
+      },
+      {
+        "n": 4,
+        "title": "Tustin The District Farmers Market Guide",
+        "url": "https://southocbeaches.com/2026/12/06/tustin-the-district-farmers-market-guide-sunday-december-6-2026"
+      }
+    ],
+    "updated_at": "2026-12-12T19:30:00Z"
   }
 }

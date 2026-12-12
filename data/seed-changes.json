@@ -1,1 +1,365 @@
-[]
+[
+  {
+    "id": "chg_b357f4cff79e",
+    "username": "demo",
+    "type": "competitor_opening",
+    "url": "https://www.facebook.com/DaVienCafe/videos/da-vien-tustin-is-now-open/1447803927531773",
+    "published": "2026-11-21",
+    "created_at": "2026-12-12T19:30:00Z",
+    "headline": "Da Vien Coffee opened on Newport Ave, same street as you",
+    "summary": "Da Vien Coffee held its Tustin grand opening on Nov 21 at 13942 Newport Ave, Suite E.",
+    "direction": "threat",
+    "magnitude": "high",
+    "confidence": "med",
+    "rationale": "A new same-category cafe on your own street competes for the same walk-in coffee customers. Upside: it is known for egg cream coffee, a different specialty from your single-origin roasts.",
+    "what_happened": "Da Vien Coffee announced its Tustin grand opening on Saturday, Nov 21, 2026, at 13942 Newport Ave, Suite E [1]. A local post describes it as a new spot for egg cream coffee fans on Newport Avenue [2].",
+    "sources": [
+      {
+        "n": 1,
+        "title": "Da Vien Tustin Is NOW OPEN (Facebook)",
+        "url": "https://www.facebook.com/DaVienCafe/videos/da-vien-tustin-is-now-open/1447803927531773"
+      },
+      {
+        "n": 2,
+        "title": "Egg cream coffee fans, new spot in Tustin (Instagram)",
+        "url": "https://www.instagram.com/p/DgIyottkwhN"
+      }
+    ],
+    "actions": [
+      {
+        "text": "Remind regulars why they come: feature this week's single-origin roast with a free tasting flight on weekend mornings.",
+        "effort": "low",
+        "impact": "high",
+        "deadline": "this weekend"
+      },
+      {
+        "text": "Launch or push a loyalty card so current regulars have a reason not to try the new place.",
+        "effort": "low",
+        "impact": "med",
+        "deadline": "within 7 days"
+      },
+      {
+        "text": "Try a limited Vietnamese-style coffee special to blunt their one signature advantage.",
+        "effort": "med",
+        "impact": "med"
+      }
+    ],
+    "outcome": "Damage limited: keep most regulars through the newcomer's opening buzz."
+  },
+  {
+    "id": "chg_f77014d36a78",
+    "username": "demo",
+    "type": "chain_move",
+    "url": "https://newsantaana.com/dutch-bros-expected-to-open-santa-ana-location-before-years-end",
+    "published": "2026-11-29",
+    "created_at": "2026-12-10T16:00:00Z",
+    "headline": "Dutch Bros opening at 1819 N. Tustin Ave, Santa Ana",
+    "summary": "Dutch Bros is preparing its first Santa Ana location near Tustin Ave and 17th St, expected in Q4.",
+    "direction": "threat",
+    "magnitude": "medium",
+    "confidence": "med",
+    "rationale": "A fast-growing drive-through chain arriving nearby targets commuters who want speed. It is in Santa Ana, not on your street, so the effect is indirect.",
+    "what_happened": "New Santa Ana reports that Dutch Bros is preparing to open its first Santa Ana location at 1819 N. Tustin Ave., near Tustin Avenue and 17th Street, expected in the fourth quarter [1].",
+    "actions": [
+      {
+        "text": "Promote online order-ahead pickup so commuters get speed without the drive-through line.",
+        "effort": "low",
+        "impact": "med"
+      },
+      {
+        "text": "Lean into what a drive-through cannot offer: a calm room, fresh-roasted beans and expertise at the bar.",
+        "effort": "low",
+        "impact": "med"
+      }
+    ],
+    "outcome": "Damage limited: commuters who value quality stay; speed-only buyers were never your core.",
+    "sources": [
+      {
+        "n": 1,
+        "title": "Dutch Bros opening at 1819 N. Tustin Ave, Santa Ana",
+        "url": "https://newsantaana.com/dutch-bros-expected-to-open-santa-ana-location-before-years-end"
+      }
+    ]
+  },
+  {
+    "id": "chg_4343069daabb",
+    "username": "demo",
+    "type": "chain_move",
+    "url": "https://orangecountytribune.com/2026/12/10/dutch-bros-coffee-on-agenda",
+    "published": "2026-12-10",
+    "created_at": "2026-12-12T19:30:00Z",
+    "headline": "Another Dutch Bros on the agenda in Garden Grove",
+    "summary": "The Orange County Tribune reports a Dutch Bros coffee shop is on the agenda in Garden Grove.",
+    "direction": "threat",
+    "magnitude": "low",
+    "confidence": "med",
+    "rationale": "Shows Dutch Bros is expanding across central OC, but Garden Grove is further from your customers.",
+    "what_happened": "A Dutch Bros coffee shop in Garden Grove appeared on a local agenda, per the Orange County Tribune on Dec 10 [1].",
+    "actions": [
+      {
+        "text": "Watch for more Dutch Bros filings near Tustin; no action needed yet.",
+        "effort": "low",
+        "impact": "low"
+      },
+      {
+        "text": "Collect a few customer quotes on why they choose you, for future marketing.",
+        "effort": "low",
+        "impact": "low"
+      }
+    ],
+    "outcome": "Damage limited: early warning only.",
+    "sources": [
+      {
+        "n": 1,
+        "title": "Another Dutch Bros on the agenda in Garden Grove",
+        "url": "https://orangecountytribune.com/2026/12/10/dutch-bros-coffee-on-agenda"
+      }
+    ]
+  },
+  {
+    "id": "chg_83ab8424d04a",
+    "username": "demo",
+    "type": "competitor_opening",
+    "url": "https://m.yelp.com/biz/7-leaves-cafe-tustin-12",
+    "published": "2026-12-10",
+    "created_at": "2026-12-11T18:00:00Z",
+    "headline": "7 Leaves Cafe on Newport Ave promotes a new menu",
+    "summary": "7 Leaves Cafe at 13771 Newport Ave, Tustin, is advertising a new menu on its Yelp listing.",
+    "direction": "threat",
+    "magnitude": "low",
+    "confidence": "low",
+    "rationale": "A tea-focused cafe on your street refreshing its menu may pull some afternoon drink customers. It sells tea, not specialty coffee, so overlap is partial.",
+    "what_happened": "The Yelp listing for 7 Leaves Cafe at 13771 Newport Ave, Ste 12, Tustin, reads \"Try Our New Menu\" and shows 1,088 reviews [1].",
+    "actions": [
+      {
+        "text": "Highlight your loose-leaf teas and matcha on the menu board for afternoon customers.",
+        "effort": "low",
+        "impact": "low"
+      },
+      {
+        "text": "Check what is on their new menu before deciding anything else.",
+        "effort": "low",
+        "impact": "low"
+      }
+    ],
+    "outcome": "Damage limited: protect afternoon tea and matcha sales.",
+    "sources": [
+      {
+        "n": 1,
+        "title": "7 Leaves Cafe on Newport Ave promotes a new menu",
+        "url": "https://m.yelp.com/biz/7-leaves-cafe-tustin-12"
+      }
+    ]
+  },
+  {
+    "id": "chg_b72856a4f266",
+    "username": "demo",
+    "type": "local_event",
+    "url": "https://southocbeaches.com/2026/12/06/tustin-the-district-farmers-market-guide-sunday-december-6-2026",
+    "published": "2026-12-06",
+    "created_at": "2026-12-08T17:00:00Z",
+    "headline": "The District Farmers Market runs every Sunday, 9 am to 1 pm",
+    "summary": "Weekly farmers market at 2411 Park Ave, Tustin.",
+    "direction": "opportunity",
+    "magnitude": "medium",
+    "confidence": "med",
+    "rationale": "A weekly crowd of local shoppers a short drive away is a chance to sell beans and introduce new customers to your roasts.",
+    "what_happened": "The District Farmers Market is held every Sunday from 9:00 am to 1:00 pm at 2411 Park Avenue, Tustin [1].",
+    "actions": [
+      {
+        "text": "Ask the market organizer about a vendor booth selling bags of fresh-roasted beans.",
+        "effort": "med",
+        "impact": "med",
+        "deadline": "before the holidays"
+      },
+      {
+        "text": "Hand out a coupon for a free drip coffee at the Newport Ave shop to market visitors.",
+        "effort": "low",
+        "impact": "med"
+      }
+    ],
+    "outcome": "Expected upside: new weekly customers and holiday bean sales.",
+    "sources": [
+      {
+        "n": 1,
+        "title": "The District Farmers Market runs every Sunday, 9 am to 1 pm",
+        "url": "https://southocbeaches.com/2026/12/06/tustin-the-district-farmers-market-guide-sunday-december-6-2026"
+      }
+    ]
+  },
+  {
+    "id": "chg_64a545e9bf4e",
+    "username": "demo",
+    "type": "local_event",
+    "url": "https://ocdrop.com/events/christmas-markets-orange-county",
+    "published": "2026-12-01",
+    "created_at": "2026-12-09T17:00:00Z",
+    "headline": "Patchwork Show holiday craft fair in Old Town Tustin",
+    "summary": "OC Drop lists the Patchwork Show Tustin among the best OC holiday markets, with a new scavenger hunt this season.",
+    "direction": "opportunity",
+    "magnitude": "medium",
+    "confidence": "med",
+    "rationale": "A local makers market draws shop-local holiday buyers, the audience most likely to choose an indie roaster over a chain.",
+    "what_happened": "OC Drop's 2026 guide lists the Patchwork Show in Old Town Tustin, noting a new scavenger hunt where visitors collect stamps from participating booths for a vendor gift basket [1]. Check the organizer page for the date.",
+    "actions": [
+      {
+        "text": "Check the Patchwork Show date and vendor sign-up; offer gift boxes of beans if a booth is still open.",
+        "effort": "med",
+        "impact": "med"
+      },
+      {
+        "text": "Donate a coffee gift set to the scavenger hunt gift basket for brand exposure.",
+        "effort": "low",
+        "impact": "low"
+      }
+    ],
+    "outcome": "Expected upside: holiday gift sales and new shop-local fans.",
+    "sources": [
+      {
+        "n": 1,
+        "title": "Patchwork Show holiday craft fair in Old Town Tustin",
+        "url": "https://ocdrop.com/events/christmas-markets-orange-county"
+      }
+    ]
+  },
+  {
+    "id": "chg_f2b13be1e947",
+    "username": "demo",
+    "type": "program",
+    "url": "https://www.facebook.com/CaliforniaOSBA/posts/-calosba-announces-132-million-investment-through-ca-risecalifornia-is-investing/1458499239797376",
+    "published": "2026-11-18",
+    "created_at": "2026-12-05T17:00:00Z",
+    "headline": "California announces $13.2M CA RISE small business investment",
+    "summary": "CalOSBA announced a $13.2 million investment through CA RISE.",
+    "direction": "opportunity",
+    "magnitude": "low",
+    "confidence": "med",
+    "rationale": "A state program that may offer support for small businesses; eligibility for a cafe is not yet confirmed.",
+    "what_happened": "The California Office of the Small Business Advocate announced a $13.2 million investment through CA RISE on Nov 18 [1]. The post does not say whether cafes qualify.",
+    "actions": [
+      {
+        "text": "Read the CA RISE eligibility rules and note any deadline.",
+        "effort": "low",
+        "impact": "low"
+      },
+      {
+        "text": "Ask the OC Small Business Development Center whether a roaster-cafe qualifies.",
+        "effort": "low",
+        "impact": "med"
+      }
+    ],
+    "outcome": "Expected upside: possible funding if eligible.",
+    "sources": [
+      {
+        "n": 1,
+        "title": "California announces $13.2M CA RISE small business investment",
+        "url": "https://www.facebook.com/CaliforniaOSBA/posts/-calosba-announces-132-million-investment-through-ca-risecalifornia-is-investing/1458499239797376"
+      }
+    ]
+  },
+  {
+    "id": "chg_839392c514d0",
+    "username": "demo",
+    "type": "program",
+    "url": "https://www.instagram.com/p/DgGSZpuSa6z",
+    "published": "2026-12-01",
+    "created_at": "2026-12-04T17:00:00Z",
+    "headline": "$1,000 green grants for California small businesses",
+    "summary": "A post advertises $1,000 grants to help California small businesses reduce energy use.",
+    "direction": "opportunity",
+    "magnitude": "low",
+    "confidence": "low",
+    "rationale": "Roasting and espresso equipment use a lot of energy, so efficiency grants fit. The source is a single social post.",
+    "what_happened": "An Instagram post advertises $1,000 green grants designed to help California small businesses reduce energy use and improve efficiency [1].",
+    "actions": [
+      {
+        "text": "Verify the grant on the official program page before applying.",
+        "effort": "low",
+        "impact": "low"
+      },
+      {
+        "text": "List equipment upgrades (lighting, grinders, roaster) the grant could cover.",
+        "effort": "low",
+        "impact": "low"
+      }
+    ],
+    "outcome": "Expected upside: small cost saving on energy.",
+    "sources": [
+      {
+        "n": 1,
+        "title": "$1,000 green grants for California small businesses",
+        "url": "https://www.instagram.com/p/DgGSZpuSa6z"
+      }
+    ]
+  },
+  {
+    "id": "chg_eadbc1952770",
+    "username": "demo",
+    "type": "review_shift",
+    "url": "https://beanbook.app/discover/orange-county-coffee-the-roasters-cafes-and-new-openings-locals-name",
+    "published": "2026-12-01",
+    "created_at": "2026-12-07T17:00:00Z",
+    "headline": "Local guide snippet: \"slightly overpriced\", \"hostile\" furniture",
+    "summary": "A BeanBook OC coffee guide quotes a complaint about price and seating near its mention of Kéan Tustin.",
+    "direction": "threat",
+    "magnitude": "low",
+    "confidence": "low",
+    "rationale": "It is unclear from the snippet whether the complaint is about Kéan, but price and comfort are exactly what new rivals compete on.",
+    "what_happened": "A BeanBook guide to OC roasters and cafes includes the comment \"Coffee is good but slightly overpriced. Furniture is hostile.\" near its mention of Kéan's Tustin room [1]. It is not clear which cafe it refers to.",
+    "actions": [
+      {
+        "text": "Read the full guide to confirm which cafe the comment is about.",
+        "effort": "low",
+        "impact": "low"
+      },
+      {
+        "text": "If it is yours, add a few comfortable seats and explain your pricing (fresh-roasted, single origin) on the menu.",
+        "effort": "med",
+        "impact": "med"
+      }
+    ],
+    "outcome": "Damage limited: address comfort and value before rivals use them against you.",
+    "sources": [
+      {
+        "n": 1,
+        "title": "Local guide snippet: \"slightly overpriced\", \"hostile\" furniture",
+        "url": "https://beanbook.app/discover/orange-county-coffee-the-roasters-cafes-and-new-openings-locals-name"
+      }
+    ]
+  },
+  {
+    "id": "chg_eb14e070c143",
+    "username": "demo",
+    "type": "local_buzz",
+    "url": "https://mycoffeeexplorer.com/guides/tustin-ca",
+    "published": "2026-12-01",
+    "created_at": "2026-12-03T17:00:00Z",
+    "headline": "Tustin coffee guide names Kéan as a Newport Ave anchor",
+    "summary": "My Coffee Explorer lists Kean Coffee among the best coffee shops in Tustin.",
+    "direction": "opportunity",
+    "magnitude": "low",
+    "confidence": "med",
+    "rationale": "Third-party guides drive discovery for newcomers; being listed is free marketing to share.",
+    "what_happened": "A 2026 guide to the best coffee shops in Tustin says Newport Avenue has Kean Coffee and The Lost Bean, while Old Town has the strongest walkable cluster [1].",
+    "actions": [
+      {
+        "text": "Share the guide on your social accounts and in-store.",
+        "effort": "low",
+        "impact": "low"
+      },
+      {
+        "text": "Ask happy regulars to leave reviews this month to keep your lead over newcomers.",
+        "effort": "low",
+        "impact": "med"
+      }
+    ],
+    "outcome": "Expected upside: more first-time visitors from search.",
+    "sources": [
+      {
+        "n": 1,
+        "title": "Tustin coffee guide names Kéan as a Newport Ave anchor",
+        "url": "https://mycoffeeexplorer.com/guides/tustin-ca"
+      }
+    ]
+  }
+]
