@@ -1,5 +1,5 @@
-// Honesty note required by the spec's "say what we can't know" rule: the data has no
-// coordinates, so the map is a priority diagram, not a street map.
+// Honesty note required by the spec's "say what we can't know" rule: only events that state
+// an address have a real position; the rest are placed schematically.
 export default function MapKey({ mapMode }) {
   return (
     <div className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 max-lg:hidden">
@@ -9,7 +9,7 @@ export default function MapKey({ mapMode }) {
         {mapMode ? (
           <>
             <span>Size and glow = relevance score (0 to 1)</span>
-            <span>Positions are illustrative, no coordinates yet</span>
+            <span>Events with an address sit at it, others are illustrative</span>
           </>
         ) : (
           <>

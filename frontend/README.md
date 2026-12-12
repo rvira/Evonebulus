@@ -6,13 +6,13 @@ The data has no coordinates, so the map is a priority diagram, not a street map.
 
 ## Map layer
 
-By default the dashboard shows a real night map of Irvine (MapLibre GL, OpenFreeMap dark tiles, 3D buildings) under the same 2D panels. Add `?diorama` to the URL for the schematic R3F city described above.
+By default the dashboard shows a real night map of Tustin, CA, centered on the demo shop, Kéan Coffee at 13681 Newport Ave (MapLibre GL, OpenFreeMap dark tiles, 3D buildings) under the same 2D panels. Add `?diorama` to the URL for the schematic R3F city described above.
 
 - Each event is a soft glowing region on the ground (MapLibre `circle` layers inserted below the 3D buildings, so buildings stand in front of them): red for a threat, green for an opportunity, with a thin outline ring and a faint ripple. Higher score means a larger, brighter region. Hover or select an event and its row, region and score label light up together; labels are drawn last, on top.
 - Faint light trails follow the real roads in view (generated from the loaded vector tiles, rebuilt when the view settles).
 - The left and right map padding is measured from the panels' real width, so the focus area stays clear of them.
-- The default view is zoom 14.2, pitch 60, because OpenFreeMap only carries building heights from zoom 14 up. To keep all events in frame at that zoom, schematic units map to 95 m, events stay at least 450 m apart (280 m from the shop) and region radius is 170 to 300 m.
-- Positions are illustrative: events have no coordinates yet, so `layoutPins` gives a schematic position that is converted to meters around the Irvine center and nudged apart so regions do not overlap (`src/lib/mapGeo.js`).
+- The default view is centered on the shop at zoom 14.2, pitch 60, because OpenFreeMap only carries building heights from zoom 14 up. Region radius is 110 to 190 m, scaled by score. Events far from the shop (Dutch Bros in Santa Ana, The District farmers market) sit outside that view; selecting them in the list flies the map there.
+- Positions: events whose text states an address sit at that address; the others are placed schematically around the shop (`layoutPins`, 95 m per scene unit, at least 450 m from each other and from real positions, 280 m from the shop; `src/lib/mapGeo.js`). The map key says this on screen. The real coordinates live in `src/map/places.js` (shop plus event id to [lng, lat]), looked up once with OpenStreetMap Nominatim and hard-coded; nothing geocodes at runtime. Add an entry there when a new event names an address.
 - The score label is a stand-in for Tavily's per-result score: a deterministic 0.25 to 0.98 value derived from the event id and magnitude (`assignScores`). When the backend returns coordinates and a Tavily score, replace `points` in `src/map/MapStage.jsx` with those fields; the layers need nothing else.
 
 `TripsLayer` is imported from its file inside `@deck.gl/geo-layers` because the package entry also loads `@deck.gl/mesh-layers`, which is not installed. Installing `@deck.gl/mesh-layers` lets it go back to `import { TripsLayer } from '@deck.gl/geo-layers'`.
@@ -26,7 +26,7 @@ node --env-file=.env dev-server.js
 # terminal 2, this folder
 npm install --legacy-peer-deps   # see Versions
 npm run dev            # http://localhost:5173/turf/  (proxies /api to :3000)
-npm run dev -- --open /turf/?sample   # layout preview with labeled sample data, no API needed
+npm run dev -- --open /turf/?sample   # preview with the real seed data (data/seed-*.json, user demo), no API needed
 npm test               # layout unit tests
 npm run build          # writes ../public/turf, which Vercel already serves at /turf
 ```
