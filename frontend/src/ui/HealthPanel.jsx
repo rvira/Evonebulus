@@ -10,6 +10,7 @@ export default function HealthPanel() {
   const refresh = useTurfStore((s) => s.refresh);
   const runRefresh = useTurfStore((s) => s.runRefresh);
   const select = useTurfStore((s) => s.select);
+  const spotlight = useTurfStore((s) => s.demoFocus === 'health');
 
   if (!health && count === 0) {
     return (
@@ -28,7 +29,7 @@ export default function HealthPanel() {
   const st = health?.status || 'stable';
   const c = health?.counts || {};
   return (
-    <section className="panel p-5">
+    <section className={`panel p-5 transition-shadow duration-700 ${spotlight ? 'shadow-[0_0_0_2px_#5ab4d6,0_0_32px_rgba(90,180,214,0.45)]' : ''}`}>
       <div className="flex items-center gap-2">
         <span className="size-2 rounded-full" style={{ background: STATUS_COLORS[st] }} />
         <h2 className="text-[16px] font-medium">

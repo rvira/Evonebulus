@@ -8,10 +8,17 @@ import { SAMPLE } from './sample.js';
 
 const useSample = typeof location !== 'undefined' && new URLSearchParams(location.search).has('sample');
 
+const demo = typeof location !== 'undefined' && new URLSearchParams(location.search).has('demo');
+
 export const useTurfStore = create((set, get) => ({
   status: 'loading',          // loading | signed_out | needs_setup | ready | error
   error: null,
-  sample: useSample,
+  sample: useSample || demo,
+  demo,
+  demoPaused: false,     // ?demo: script paused (Space or any manual click)
+  demoCaption: null,     // { title?, text, card? } shown by ui/DemoCaption
+  demoFocus: null,       // 'health' while the script spotlights the health panel
+  viewResetAt: 0,        // timestamp; the map flies back to its default view when it changes
   me: null,
   health: null,
   changes: [],
@@ -23,6 +30,7 @@ export const useTurfStore = create((set, get) => ({
 
   select: (id) => set((s) => ({ selectedId: s.selectedId === id ? null : id })),
   hover: (id) => set({ hoveredId: id }),
+  resetView: () => set({ viewResetAt: Date.now() }),
 
   async load() {
     if (get().sample) return set({ ...SAMPLE, status: 'ready' });

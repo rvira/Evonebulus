@@ -75,6 +75,7 @@ export default function MapStage() {
   const changes = useTurfStore((s) => s.changes);
   const hoveredId = useTurfStore((s) => s.hoveredId);
   const selectedId = useTurfStore((s) => s.selectedId);
+  const viewResetAt = useTurfStore((s) => s.viewResetAt);
   const reduced = useReducedMotion();
 
   const points = useMemo(() => {
@@ -234,6 +235,12 @@ export default function MapStage() {
     const map = mapRef.current;
     if (p && map) map.easeTo({ center: p.position, zoom: Math.max(map.getZoom(), 14.1), padding: measurePadding(), duration: 1600 });
   }, [selectedId, points]);
+
+  // ?demo: fly back to the default view
+  useEffect(() => {
+    const map = mapRef.current;
+    if (viewResetAt && map) map.easeTo({ center: CENTER, zoom: 14.2, pitch: 60, bearing: -35, padding: measurePadding(), duration: 2200 });
+  }, [viewResetAt]);
 
   return <div ref={el} style={{ position: 'absolute', inset: 0 }} />;
 }
