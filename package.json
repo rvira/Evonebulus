@@ -7,7 +7,7 @@
   "engines": { "node": ">=20.6" },
   "scripts": {
     "dev": "node --env-file=.env dev-server.js",
-    "test": "node --test test/",
+    "test": "node --test test/*.test.js",
     "refresh-kb": "node --env-file=.env scripts/refresh-kb.js"
   }
 }
