@@ -479,5 +479,355 @@
       "question": "",
       "created_at": "2026-12-12T20:30:00Z"
     }
-  ]
+  ],
+  "user:demo-retail": {
+    "username": "demo-retail",
+    "business": {
+      "name": "Lido Village Books",
+      "city": "Newport Beach",
+      "type": "retail",
+      "category": "books",
+      "address": "3424 Via Lido, Ste 103, Newport Beach, CA 92663",
+      "rating": "\"A treasure\" (MapQuest top review)",
+      "source_url": "https://www.lidomarinavillage.com/lido-village-books",
+      "website": "https://lidovillagebooks.com",
+      "chains": [
+        "Barnes & Noble",
+        "Target",
+        "Amazon"
+      ]
+    }
+  },
+  "health:demo-retail": {
+    "status": "stable",
+    "qualifier": "big-box pressure, strong holiday traffic",
+    "summary": "Reviewers call Lido Village Books \"a treasure\" with an incredibly knowledgeable owner [1], while nearby Barnes & Noble stores rate 3.3 and 3.6 on Yelp [2]. The main threat is B&N's new 27,000 sq ft flagship at South Coast Plaza [3]. Today's Santa stroll at Lido Marina Village, 12 to 4 pm, brings holiday families right to your door [4].",
+    "top_action": {
+      "text": "Set up a picture-book and gift-bundle table for today's Santa stroll, 12 to 4 pm.",
+      "change_id": "chg_494ed4937456"
+    },
+    "counts": {
+      "high_threats": 1,
+      "high_opps": 1,
+      "total": 7
+    },
+    "sources": [
+      {
+        "n": 1,
+        "title": "Lido Village Books (MapQuest reviews)",
+        "url": "https://www.mapquest.com/us/california/lido-village-books-640539695"
+      },
+      {
+        "n": 2,
+        "title": "Barnes & Noble Irvine (Yelp)",
+        "url": "https://www.yelp.com/search?find_desc=Barnes+%26+Noble&find_loc=Irvine%2C+CA"
+      },
+      {
+        "n": 3,
+        "title": "New Barnes & Noble opens at South Coast Plaza (Patch)",
+        "url": "https://patch.com/california/newportbeach/new-barnes-noble-opens-doors-south-coast-plaza"
+      },
+      {
+        "n": 4,
+        "title": "Santa Strolling the Village (Visit Newport Beach)",
+        "url": "https://visitnewportbeach.com/events/santa-strolling-the-village-2026-12-12"
+      }
+    ],
+    "updated_at": "2026-12-12T21:00:00Z"
+  },
+  "plan:demo-retail": {
+    "plan": {
+      "headline": "Be the curated, personal alternative to the new 27,000 sq ft Barnes & Noble [3]: reviewers already call you \"a treasure\" with a knowledgeable owner [6], and Lido Marina Village brings holiday crowds to your door [9].",
+      "scorecard": [
+        {
+          "metric": "Customer base: demographics",
+          "value": "Newport Beach: 81,977 residents (2025 est.), median household income $156,867 [1][2]",
+          "trend": "down",
+          "confidence": "high",
+          "available": true,
+          "sources": [
+            1,
+            2
+          ]
+        },
+        {
+          "metric": "Customer base: population movement",
+          "value": "Population estimate fell from 85,234 (2020 base) to 81,977 (2025) [1]",
+          "trend": "down",
+          "confidence": "high",
+          "available": true,
+          "sources": [
+            1
+          ]
+        },
+        {
+          "metric": "Competitor activity",
+          "value": "B&N opened a 27,000 sq ft flagship at South Coast Plaza, its fourth new OC store [3]",
+          "trend": "up",
+          "confidence": "high",
+          "available": true,
+          "sources": [
+            3
+          ]
+        },
+        {
+          "metric": "Chain proximity",
+          "value": "B&N South Coast Plaza, 3333 Bear St, Costa Mesa; B&N The District, Tustin [4]. Distances not computed.",
+          "trend": "unknown",
+          "confidence": "med",
+          "available": true,
+          "sources": [
+            4
+          ]
+        },
+        {
+          "metric": "Local buzz & trends",
+          "value": "Winter bookstore-crawl reel mentions Via Lido [12]; OC indie Booksellers Club forming [11]",
+          "trend": "up",
+          "confidence": "low",
+          "available": true,
+          "sources": [
+            12,
+            11
+          ]
+        },
+        {
+          "metric": "Review momentum",
+          "value": "Lido Village Books: top review calls it \"a treasure\" [6]. B&N Irvine Spectrum 3.3 (249 reviews), B&N Tustin 3.6 (70) [5]",
+          "trend": "unknown",
+          "confidence": "med",
+          "available": true,
+          "sources": [
+            6,
+            5
+          ]
+        },
+        {
+          "metric": "Foot-traffic drivers",
+          "value": "Santa stroll Dec 12, 12 to 4 pm [9] and Lido Deck holiday party 10 am to 4 pm [10], both at Lido Marina Village",
+          "trend": "up",
+          "confidence": "high",
+          "available": true,
+          "sources": [
+            9,
+            10
+          ]
+        }
+      ],
+      "chains": [
+        {
+          "name": "Barnes & Noble",
+          "location": "South Coast Plaza, 3333 Bear St, Costa Mesa",
+          "positioning": "27,000 sq ft flagship, author signings and discounts at opening [3][4]",
+          "sources": [
+            3,
+            4
+          ]
+        },
+        {
+          "name": "Barnes & Noble",
+          "location": "The District at Tustin Legacy, 2857 Park Ave",
+          "positioning": "Big-box selection [4]",
+          "sources": [
+            4
+          ]
+        },
+        {
+          "name": "Target",
+          "location": "Regional",
+          "positioning": "Holiday gift deals and giveaways [16]",
+          "sources": [
+            16
+          ]
+        }
+      ],
+      "weaknesses": [
+        {
+          "theme": "Middling ratings",
+          "detail": "B&N Irvine Spectrum 3.3 stars (249 reviews), Tustin 3.6 (70) on Yelp [5].",
+          "sources": [
+            5
+          ]
+        },
+        {
+          "theme": "Impersonal scale",
+          "detail": "Lido Marina Village describes the store's \"impeccable customer service that is often a thing-of-the-past in today's impersonal world\" [7]. Direct complaint data about B&N service was not found.",
+          "sources": [
+            7
+          ]
+        }
+      ],
+      "edge": [
+        {
+          "strength": "Expert owner and service",
+          "detail": "Top review: \"a treasure… incredibly knowledgeable and helpful owner\" [6].",
+          "sources": [
+            6
+          ]
+        },
+        {
+          "strength": "50 years in the community",
+          "detail": "The store cites 50 years of history and community presence in Newport Beach [8].",
+          "sources": [
+            8
+          ]
+        },
+        {
+          "strength": "Curated selection",
+          "detail": "Best-sellers, owner-favorite classics, design and travel titles, international magazines and a kids' reading nook [7].",
+          "sources": [
+            7
+          ]
+        }
+      ],
+      "moves": [
+        {
+          "action": "Run a picture-book and gift-bundle table during today's Santa stroll",
+          "why": "Family holiday crowd at Lido Marina Village, 12 to 4 pm [9]",
+          "effort": "low",
+          "deadline": "Dec 12",
+          "sources": [
+            9
+          ]
+        },
+        {
+          "action": "Feature owner picks and free gift wrapping through Christmas",
+          "why": "Service and curation are the gap vs. a 3.3 to 3.6 star big box [5][6]",
+          "effort": "low",
+          "deadline": "Dec 24",
+          "sources": [
+            5,
+            6
+          ]
+        },
+        {
+          "action": "Join the OC Booksellers Club and pitch a January indie crawl",
+          "why": "Shared marketing with other OC indies [11][12]",
+          "effort": "med",
+          "deadline": "January",
+          "sources": [
+            11,
+            12
+          ]
+        },
+        {
+          "action": "Book a table at next year's OC Book Fair in Old Town Tustin",
+          "why": "It gathers independent booksellers and readers each November [14]",
+          "effort": "med",
+          "deadline": "fall 2027",
+          "sources": [
+            14
+          ]
+        }
+      ],
+      "programs": [
+        {
+          "name": "Orange County Booksellers Club",
+          "contact": "LibroMobile Arts Cooperative & Bookstore",
+          "detail": "Network of OC independent booksellers [11].",
+          "sources": [
+            11
+          ]
+        },
+        {
+          "name": "Small Business Development Center (OC & Inland Empire)",
+          "contact": "OC SBDC",
+          "detail": "Recognizes and supports local small businesses [15].",
+          "sources": [
+            15
+          ]
+        }
+      ],
+      "social_posts": [
+        "Santa is strolling Lido Marina Village today, 12 to 4! Stop in for picture books, gift bundles and free wrapping. 📚🎄 #NewportBeach #ShopLocal",
+        "Need a gift for the reader who has everything? Ask us. We've been hand-picking books for Newport Beach for 50 years."
+      ],
+      "evidence_note": "Assembled from live Tavily results and written without the Claude agent (API key unavailable). Reddit returned no relevant threads. Chain distances are addresses only. Price positioning is a stretch metric and not included. Listings show two store addresses; confirm the current one."
+    },
+    "sources": [
+      {
+        "n": 1,
+        "title": "Census QuickFacts: Irvine, Costa Mesa, Newport Beach",
+        "url": "https://www.census.gov/quickfacts/fact/table/irvinecitycalifornia,costamesacitycalifornia,newportbeachcitycalifornia/INC110224#INC110224"
+      },
+      {
+        "n": 2,
+        "title": "Census QuickFacts: Newport Beach (income)",
+        "url": "https://www.census.gov/quickfacts/fact/table/newportbeachcitycalifornia/HSD410224"
+      },
+      {
+        "n": 3,
+        "title": "New Barnes & Noble opens at South Coast Plaza (Patch)",
+        "url": "https://patch.com/california/newportbeach/new-barnes-noble-opens-doors-south-coast-plaza"
+      },
+      {
+        "n": 4,
+        "title": "Barnes & Noble store locator (Tustin, Costa Mesa)",
+        "url": "https://stores.barnesandnoble.com?searchText=92606"
+      },
+      {
+        "n": 5,
+        "title": "Barnes & Noble Irvine (Yelp)",
+        "url": "https://www.yelp.com/search?find_desc=Barnes+%26+Noble&find_loc=Irvine%2C+CA"
+      },
+      {
+        "n": 6,
+        "title": "Lido Village Books (MapQuest reviews)",
+        "url": "https://www.mapquest.com/us/california/lido-village-books-640539695"
+      },
+      {
+        "n": 7,
+        "title": "Lido Village Books (Lido Marina Village)",
+        "url": "https://www.lidomarinavillage.com/lido-village-books"
+      },
+      {
+        "n": 8,
+        "title": "Lido Village Books (official site)",
+        "url": "https://lidovillagebooks.com/pages/lido-village-books"
+      },
+      {
+        "n": 9,
+        "title": "Santa Strolling the Village (Visit Newport Beach)",
+        "url": "https://visitnewportbeach.com/events/santa-strolling-the-village-2026-12-12"
+      },
+      {
+        "n": 10,
+        "title": "Lido Marina Village holiday party (Instagram)",
+        "url": "https://www.instagram.com/reel/Dg0Eyo6PIK1"
+      },
+      {
+        "n": 11,
+        "title": "Orange County Booksellers Club letter (Instagram)",
+        "url": "https://www.instagram.com/p/DgrTQlKOssf"
+      },
+      {
+        "n": 12,
+        "title": "Bookstore crawl reel (Instagram)",
+        "url": "https://www.instagram.com/reel/Dg1UOwPqPsk"
+      },
+      {
+        "n": 13,
+        "title": "Lido Marina Village local guide (Fora Travel)",
+        "url": "https://www.foratravel.com/guides/ZVJHB8/lido-marina-village-newport-beach-a-locals-guide-to-shop-dine-and-unwind-whitney-wolff"
+      },
+      {
+        "n": 14,
+        "title": "OC Book Fair in Old Town Tustin (Facebook)",
+        "url": "https://www.facebook.com/typeeighteenbooks/posts/cant-wait-to-be-at-the-the-oc-book-fair-tomorrow-stop-by-our-booth-to-see-our-co/122325339002029082"
+      },
+      {
+        "n": 15,
+        "title": "SBDC Small Business Excellence Awards (Facebook)",
+        "url": "https://www.facebook.com/FountainValleyCalif/posts/thank-you-to-the-small-business-development-center-for-recognizing-our-small-bus/1607308104774392"
+      },
+      {
+        "n": 16,
+        "title": "Target holiday deals (Target corporate)",
+        "url": "https://corporate.target.com/press/release/2026/11/target-announces-black-friday-deals-and-giveaways-to-help-families-save-big-on-gifts-they-ll-love-to"
+      }
+    ],
+    "calls": 0,
+    "updated_at": "2026-12-12T21:00:00Z",
+    "note": "Seeded from live Tavily evidence while the Claude key was unavailable"
+  }
 }
