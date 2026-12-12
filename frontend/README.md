@@ -4,6 +4,18 @@ The Home Turf dashboard as a night map. Your shop sits at the center. Each event
 
 The data has no coordinates, so the map is a priority diagram, not a street map. The map key says this on screen.
 
+## Map layer
+
+By default the dashboard shows a real night map of Irvine (MapLibre GL, OpenFreeMap dark tiles, 3D buildings) under the same 2D panels. Add `?diorama` to the URL for the schematic R3F city described above.
+
+- Each event is a soft glowing region on the ground (MapLibre `circle` layers inserted below the 3D buildings, so buildings stand in front of them): red for a threat, green for an opportunity, with a thin outline ring and a faint ripple. Higher score means a larger, brighter region. Hover or select an event and its row, region and score label light up together; labels are drawn last, on top.
+- Faint light trails follow the real roads in view (generated from the loaded vector tiles, rebuilt when the view settles).
+- The left and right map padding is measured from the panels' real width, so the focus area stays clear of them.
+- Positions are illustrative: events have no coordinates yet, so `layoutPins` gives a schematic position that is converted to meters around the Irvine center and nudged apart so regions do not overlap (`src/lib/mapGeo.js`).
+- The score label is a stand-in for Tavily's per-result score: a deterministic 0.25 to 0.98 value derived from the event id and magnitude (`assignScores`). When the backend returns coordinates and a Tavily score, replace `points` in `src/map/MapStage.jsx` with those fields; the layers need nothing else.
+
+`TripsLayer` is imported from its file inside `@deck.gl/geo-layers` because the package entry also loads `@deck.gl/mesh-layers`, which is not installed. Installing `@deck.gl/mesh-layers` lets it go back to `import { TripsLayer } from '@deck.gl/geo-layers'`.
+
 ## Run
 
 ```bash
