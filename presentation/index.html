@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Turf — Presentation</title>
+  <style>
+    :root {
+      --navy: #0D1B2A;
+      --navy-2: #14263B;
+      --navy-3: #1D3552;
+      --cream: #FBF7F0;
+      --coral: #E85D3F;
+      --coral-glow: rgba(232, 93, 63, 0.35);
+      --green: #10B981;
+      --green-glow: rgba(16, 185, 129, 0.32);
+      --amber: #F59E0B;
+      --muted: #8BA0B8;
+      --ink-dark: #0D1B2A;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--navy);
+      color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Stage */
+    .deck {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      place-items: center;
+      padding: 56px 72px 84px;
+      opacity: 0;
+      transform: translateY(18px) scale(0.985);
+      pointer-events: none;
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    .slide.cream {
+      background: var(--cream);
+      color: var(--ink-dark);
+    }
+
+    /* Subtle animated grid background on dark slides */
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at 60% 50%, black 30%, transparent 85%);
+      pointer-events: none;
+    }
+
+    .split {
+      width: 100%;
+      max-width: 1240px;
+      display: grid;
+      grid-template-columns: 0.9fr 1.15fr;
+      gap: 56px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .center-stack {
+      width: 100%;
+      max-width: 1120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 36px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(48px, 6.4vw, 88px);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+    }
+
+    h2 {
+      font-size: clamp(36px, 4.4vw, 60px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+    }
+
+    .sub {
+      margin-top: 18px;
+      font-size: clamp(18px, 1.8vw, 24px);
+      font-weight: 500;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .cream .sub {
+      color: #4A5D73;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+
+    .cream .pill {
+      background: #FFFFFF;
+      border: 1px solid rgba(13, 27, 42, 0.12);
+      color: var(--ink-dark);
+      box-shadow: 0 4px 14px rgba(13, 27, 42, 0.05);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--coral);
+    }
+    .dot.green { background: var(--green); }
+    .dot.amber { background: var(--amber); }
+
+    /* Diagram cards */
+    .canvas-card {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 22px;
+      background: var(--navy-2);
+      border: 1px solid var(--border);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.42);
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+
+    .cream .canvas-card {
+      background: #102135;
+      color: #fff;
+      box-shadow: 0 28px 64px rgba(13, 27, 42, 0.18);
+    }
+
+    .canvas-card svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Staggered reveal on active slide */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .slide.active .reveal { opacity: 1; transform: translateY(0); }
+    .slide.active .d1 { transition-delay: 0.08s; }
+    .slide.active .d2 { transition-delay: 0.18s; }
+    .slide.active .d3 { transition-delay: 0.30s; }
+    .slide.active .d4 { transition-delay: 0.42s; }
+
+    /* Motion graphics animations */
+    @keyframes pulseRing {
+      0% { transform: scale(0.7); opacity: 0.85; }
+      100% { transform: scale(2.8); opacity: 0; }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -48; }
+    }
+    @keyframes radarSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes barFill {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      70% { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .pulse-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseRing 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+    .pulse-ring.delay { animation-delay: 1.3s; }
+
+    .float-a { animation: floatSlow 4.2s ease-in-out infinite; }
+    .float-b { animation: floatSlow 4.8s ease-in-out infinite 0.8s; }
+    .float-c { animation: floatSlow 5.2s ease-in-out infinite 1.5s; }
+
+    .flow-line {
+      stroke-dasharray: 8 8;
+      animation: dashFlow 1.6s linear infinite;
+    }
+    .flow-line.slow { animation-duration: 2.4s; }
+
+    .radar-sweep {
+      transform-origin: 320px 200px;
+      animation: radarSpin 6s linear infinite;
+    }
+
+    .slide.active .bar-anim {
+      transform-box: fill-box;
+      transform-origin: left center;
+      animation: barFill 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .slide.active .bar-d1 { animation-delay: 0.2s; }
+    .slide.active .bar-d2 { animation-delay: 0.35s; }
+    .slide.active .bar-d3 { animation-delay: 0.5s; }
+    .slide.active .bar-d4 { animation-delay: 0.65s; }
+
+    /* Bottom HUD */
+    .hud {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 58px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 20;
+      background: linear-gradient(to top, rgba(13, 27, 42, 0.85), transparent);
+      pointer-events: none;
+    }
+
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    .hud-btn {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .hud-btn:hover { background: rgba(255, 255, 255, 0.2); }
+    .hud-btn:active { transform: scale(0.96); }
+
+    .dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .nav-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+      border: none;
+      cursor: pointer;
+      transition: width 0.25s, background 0.25s;
+    }
+    .nav-dot.active {
+      width: 24px;
+      background: var(--coral);
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: var(--coral);
+      z-index: 30;
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Speaker Script Drawer */
+    .notes-drawer {
+      position: fixed;
+      right: 24px;
+      bottom: 70px;
+      width: min(440px, calc(100vw - 48px));
+      background: rgba(13, 27, 42, 0.94);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+      padding: 18px 20px;
+      color: #F3F6FA;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+      z-index: 25;
+      transform: translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .notes-drawer.open {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .notes-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 8px;
+    }
+    .notes-text {
+      font-size: 14px;
+      line-height: 1.55;
+      color: #DCE5F0;
+    }
+
+    @media (max-width: 900px) {
+      .slide { padding: 32px 24px 80px; }
+      .split { grid-template-columns: 1fr; gap: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <main class="deck" id="deck">
+    <!-- SLIDE 1: HOOK -->
+    <section class="slide active" data-note="Imagine running a neighborhood coffee shop in Tustin. A new café opens on your street. A Sunday market brings foot traffic. A grant appears online. The neighborhood shifts every week—and you have to decide what matters today.">
+      <div class="bg-grid"></div>
+      <div class="split">
+        <div>
+          <div class="eyebrow reveal d1">ORANGE COUNTY BUILD DAY</div>
+          <h1 class="reveal d2">HOME TURF</h1>
+          <p class="sub reveal d3">Know what changed.<br />Know what to do.</p>
+          <div class="pill-row reveal d4">
+            <span class="pill"><span class="dot"></span>Threat Alert</span>
+            <span class="pill"><span class="dot green"></span>Local Upside</span>
+          </div>
+        </div>
+        <div class="canvas-card reveal d2">
+          <svg viewBox="0 0 640 400" fill="none">
+            <!-- Stylized Tustin street grid -->
+            <g stroke="#243B55" stroke-width="1.5">
+              <path d="M40 90 L600 130" />
+              <path d="M60 210 L590 250" />
+              <path d="M90 320 L560 350" />
+              <path d="M160 30 L120 370" />
+              <path d="M320 20 L290 380" />
+              <path d="M480 40 L450 370" />
+              <path d="M20 150 L620 190" stroke="#314E6E" stroke-width="3" />
+              <path d="M380 15 L350 385" stroke="#314E6E" stroke-width="3" />
+            </g>
+            <!-- Radar sweep -->
+            <g class="radar-sweep" opacity="0.22">
+              <path d="M320 200 L320 20 A180 180 0 0 1 475 110 Z" fill="url(#radarGrad)" />
+            </g>
+            <defs>
+              <linearGradient id="radarGrad" x1="320" y1="20" x2="475" y2="200" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#E85D3F" stop-opacity="0.7" />
+                <stop offset="1" stop-color="#E85D3F" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <!-- Your Shop (Center) -->
+            <circle cx="320" cy="200" r="22" stroke="#10B981" stroke-width="2" class="pulse-ring" />
+            <circle cx="320" cy="200" r="9" fill="#10B981" />
+            <rect x="268" y="218" width="104" height="24" rx="12" fill="#0D1B2A" stroke="#10B981" stroke-width="1.2" />
+            <text x="320" y="234" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">YOUR SHOP</text>
+
+            <!-- New Competitor Pin -->
+            <line x1="320" y1="200" x2="462" y2="148" stroke="#E85D3F" stroke-width="2" class="flow-line" />
+            <circle cx="462" cy="148" r="18" stroke="#E85D3F" stroke-width="2" class="pulse-ring delay" />
+            <circle cx="462" cy="148" r="8" fill="#E85D3F" />
+            <rect x="412" y="106" width="102" height="24" rx="12" fill="#E85D3F" />
+            <text x="463" y="122" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">NEW CAFÉ</text>
+
+            <!-- Market Pin -->
+            <line x1="320" y1="200" x2="175" y2="275" stroke="#10B981" stroke-width="2" class="flow-line slow" />
+            <circle cx="175" cy="275" r="7" fill="#10B981" />
+            <rect x="115" y="292" width="120" height="24" rx="12" fill="#14263B" stroke="#10B981" stroke-width="1.2" />
+            <text x="175" y="308" text-anchor="middle" fill="#A7F3D0" font-size="11" font-weight="700">MARKET +TRAFFIC</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: THE PROBLEM -->
+    <section class="slide cream" data-note="Right now, local signals are scattered everywhere—competitor openings, city events, small business grants, and customer chatter. One decision needs many sources, and owners don't have hours to dig through them.">
+      <div class="split">
+        <div>
+          <div class="eyebrow reveal d1">01 / THE PROBLEM</div>
+          <h2 class="reveal d2">Signals are<br />scattered.</h2>
+          <p class="sub reveal d3">One decision.<br />Too many sources.</p>
+          <div class="pill-row reveal d4">
+            <span class="pill"><span class="dot"></span>Competitors</span>
+            <span class="pill"><span class="dot green"></span>Events</span>
+            <span class="pill"><span class="dot amber"></span>Grants</span>
+            <span class="pill"><span class="dot"></span>Reviews</span>
+          </div>
+        </div>
+        <div class="canvas-card reveal d2">
+          <svg viewBox="0 0 640 400" fill="none">
+            <!-- Orbit rings -->
+            <circle cx="320" cy="200" r="135" stroke="rgba(255,255,255,0.08)" stroke-dasharray="6 6" />
+            <circle cx="320" cy="200" r="85" stroke="rgba(255,255,255,0.06)" />
+
+            <!-- Chaotic incoming lines -->
+            <path d="M130 95 Q220 120 285 180" stroke="#E85D3F" stroke-width="2" class="flow-line" />
+            <path d="M510 95 Q420 120 355 180" stroke="#10B981" stroke-width="2" class="flow-line slow" />
+            <path d="M135 305 Q220 270 285 220" stroke="#F59E0B" stroke-width="2" class="flow-line slow" />
+            <path d="M505 305 Q420 270 355 220" stroke="#60A5FA" stroke-width="2" class="flow-line" />
+
+            <!-- 4 Floating Source Nodes -->
+            <g class="float-a">
+              <rect x="65" y="65" width="132" height="44" rx="12" fill="#1D3552" stroke="#E85D3F" stroke-width="1.5" />
+              <text x="131" y="92" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">COMPETITORS</text>
+            </g>
+            <g class="float-b">
+              <rect x="442" y="65" width="132" height="44" rx="12" fill="#1D3552" stroke="#10B981" stroke-width="1.5" />
+              <text x="508" y="92" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">EVENTS</text>
+            </g>
+            <g class="float-c">
+              <rect x="65" y="290" width="132" height="44" rx="12" fill="#1D3552" stroke="#F59E0B" stroke-width="1.5" />
+              <text x="131" y="317" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">GRANTS</text>
+            </g>
+            <g class="float-a">
+              <rect x="442" y="290" width="132" height="44" rx="12" fill="#1D3552" stroke="#60A5FA" stroke-width="1.5" />
+              <text x="508" y="317" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">CHATTER</text>
+            </g>
+
+            <!-- Overwhelmed Center -->
+            <circle cx="320" cy="200" r="46" fill="#0D1B2A" stroke="#E85D3F" stroke-width="2.5" />
+            <circle cx="320" cy="200" r="46" stroke="#E85D3F" stroke-width="2" class="pulse-ring" />
+            <text x="320" y="196" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">OWNER</text>
+            <text x="320" y="216" text-anchor="middle" fill="#E85D3F" font-size="16" font-weight="800">? ? ?</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: THE ENGINE -->
+    <section class="slide" data-note="That's why we built Home Turf. We start with your business and neighborhood. Tavily researches public local signals, and Claude ranks them into a clear, cited action plan.">
+      <div class="bg-grid"></div>
+      <div class="center-stack">
+        <div>
+          <div class="eyebrow reveal d1">02 / MEET HOME TURF</div>
+          <h2 class="reveal d2">Research → Prioritize → Act</h2>
+        </div>
+
+        <div class="canvas-card reveal d3" style="max-width: 960px; aspect-ratio: 16 / 7.5;">
+          <svg viewBox="0 0 900 360" fill="none">
+            <!-- Animated connectors -->
+            <line x1="255" y1="180" x2="345" y2="180" stroke="#60A5FA" stroke-width="3" class="flow-line" />
+            <line x1="555" y1="180" x2="645" y2="180" stroke="#10B981" stroke-width="3" class="flow-line" />
+
+            <!-- Moving data pulse -->
+            <circle r="6" fill="#fff">
+              <animateMotion dur="3s" repeatCount="indefinite" path="M145 180 L755 180" />
+            </circle>
+
+            <!-- Stage 1 -->
+            <g class="float-a">
+              <rect x="45" y="95" width="210" height="170" rx="20" fill="#182E49" stroke="#60A5FA" stroke-width="2" />
+              <text x="150" y="142" text-anchor="middle" fill="#60A5FA" font-size="12" font-weight="700" letter-spacing="2">01 · TAVILY</text>
+              <text x="150" y="182" text-anchor="middle" fill="#fff" font-size="24" font-weight="800">Research</text>
+              <text x="150" y="214" text-anchor="middle" fill="#8BA0B8" font-size="13">Public local signals</text>
+            </g>
+
+            <!-- Stage 2 -->
+            <g class="float-b">
+              <rect x="345" y="95" width="210" height="170" rx="20" fill="#182E49" stroke="#E85D3F" stroke-width="2" />
+              <text x="450" y="142" text-anchor="middle" fill="#E85D3F" font-size="12" font-weight="700" letter-spacing="2">02 · CLAUDE</text>
+              <text x="450" y="182" text-anchor="middle" fill="#fff" font-size="24" font-weight="800">Prioritize</text>
+              <text x="450" y="214" text-anchor="middle" fill="#8BA0B8" font-size="13">Threat vs. opportunity</text>
+            </g>
+
+            <!-- Stage 3 -->
+            <g class="float-c">
+              <rect x="645" y="95" width="210" height="170" rx="20" fill="#182E49" stroke="#10B981" stroke-width="2" />
+              <text x="750" y="142" text-anchor="middle" fill="#10B981" font-size="12" font-weight="700" letter-spacing="2">03 · OWNER</text>
+              <text x="750" y="182" text-anchor="middle" fill="#fff" font-size="24" font-weight="800">Act</text>
+              <text x="750" y="214" text-anchor="middle" fill="#8BA0B8" font-size="13">Cited next steps</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: LIVE MAP (KEAN COFFEE) -->
+    <section class="slide" data-note="Here it is live for Kéan Coffee in Tustin. Instead of a static list, the map anchors every signal to a real street—showing a new competitor on Newport Avenue alongside nearby opportunities.">
+      <div class="bg-grid"></div>
+      <div class="split">
+        <div>
+          <div class="eyebrow reveal d1">03 / LIVE PRODUCT</div>
+          <h2 class="reveal d2">Meet Kéan<br />Coffee.</h2>
+          <p class="sub reveal d3">Neighborhood context<br />on a real map.</p>
+          <div class="pill-row reveal d4">
+            <span class="pill"><span class="dot green"></span>Tustin, CA</span>
+            <span class="pill"><span class="dot"></span>Newport Ave</span>
+          </div>
+        </div>
+        <div class="canvas-card reveal d2">
+          <svg viewBox="0 0 640 400" fill="none">
+            <!-- Map grid -->
+            <g stroke="#223852" stroke-width="1.5">
+              <path d="M0 100 L640 120" />
+              <path d="M0 240 L640 265" />
+              <path d="M180 0 L150 400" />
+              <path d="M440 0 L410 400" />
+              <!-- Newport Ave -->
+              <path d="M120 390 L520 20" stroke="#37577A" stroke-width="4" />
+            </g>
+            <text x="458" y="64" fill="#8BA0B8" font-size="11" font-weight="700" transform="rotate(-43 458 64)">NEWPORT AVE</text>
+
+            <!-- Proximity arcs -->
+            <circle cx="290" cy="215" r="95" stroke="rgba(16,185,129,0.28)" stroke-dasharray="5 5" />
+            <circle cx="290" cy="215" r="165" stroke="rgba(232,93,63,0.22)" stroke-dasharray="5 5" />
+
+            <!-- Kean Coffee Anchor -->
+            <circle cx="290" cy="215" r="22" stroke="#10B981" stroke-width="2" class="pulse-ring" />
+            <circle cx="290" cy="215" r="10" fill="#10B981" />
+            <rect x="220" y="232" width="140" height="26" rx="13" fill="#0D1B2A" stroke="#10B981" stroke-width="1.5" />
+            <text x="290" y="249" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">KÉAN COFFEE</text>
+
+            <!-- Da Vien Competitor -->
+            <line x1="290" y1="215" x2="405" y2="128" stroke="#E85D3F" stroke-width="2" class="flow-line" />
+            <circle cx="405" cy="128" r="20" stroke="#E85D3F" stroke-width="2" class="pulse-ring delay" />
+            <circle cx="405" cy="128" r="8" fill="#E85D3F" />
+            <rect x="420" y="114" width="142" height="28" rx="14" fill="#E85D3F" />
+            <text x="491" y="132" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">DA VIEN · HIGH</text>
+
+            <!-- Dutch Bros -->
+            <circle cx="170" cy="130" r="6" fill="#F59E0B" />
+            <rect x="78" y="96" width="122" height="24" rx="12" fill="#14263B" stroke="#F59E0B" stroke-width="1.2" />
+            <text x="139" y="112" text-anchor="middle" fill="#FDE68A" font-size="10" font-weight="700">DUTCH BROS · MED</text>
+
+            <!-- Farmers Market -->
+            <line x1="290" y1="215" x2="175" y2="305" stroke="#10B981" stroke-width="2" class="flow-line slow" />
+            <circle cx="175" cy="305" r="7" fill="#10B981" />
+            <rect x="88" y="320" width="175" height="24" rx="12" fill="#14263B" stroke="#10B981" stroke-width="1.2" />
+            <text x="175" y="336" text-anchor="middle" fill="#A7F3D0" font-size="10" font-weight="700">SUNDAY MARKET · UPSIDE</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: DECISION FLOW -->
+    <section class="slide cream" data-note="Click any signal and you get a decision, not a headline: what happened, why it matters to your regulars, and practical next steps—all backed by sources.">
+      <div class="split">
+        <div>
+          <div class="eyebrow reveal d1">04 / SIGNAL TO ACTION</div>
+          <h2 class="reveal d2">A decision,<br />not a headline.</h2>
+          <p class="sub reveal d3">Evidence + practical<br />next steps in one click.</p>
+        </div>
+        <div class="canvas-card reveal d2">
+          <svg viewBox="0 0 640 400" fill="none">
+            <!-- Trigger Pill -->
+            <rect x="36" y="166" width="176" height="68" rx="16" fill="#E85D3F" />
+            <text x="124" y="196" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">DA VIEN OPENS</text>
+            <text x="124" y="216" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="11">Same street · High</text>
+
+            <!-- Branching animated lines -->
+            <path d="M212 200 C275 200, 275 88, 340 88" stroke="#60A5FA" stroke-width="2.5" class="flow-line" />
+            <path d="M212 200 L340 200" stroke="#F59E0B" stroke-width="2.5" class="flow-line slow" />
+            <path d="M212 200 C275 200, 275 312, 340 312" stroke="#10B981" stroke-width="2.5" class="flow-line" />
+
+            <!-- 3 Output Cards -->
+            <g class="float-a">
+              <rect x="340" y="48" width="260" height="78" rx="14" fill="#182E49" stroke="#60A5FA" stroke-width="1.5" />
+              <text x="364" y="79" fill="#60A5FA" font-size="11" font-weight="800" letter-spacing="1.5">01 · WHAT HAPPENED</text>
+              <text x="364" y="104" fill="#fff" font-size="15" font-weight="600">New specialty café nearby</text>
+            </g>
+
+            <g class="float-b">
+              <rect x="340" y="161" width="260" height="78" rx="14" fill="#182E49" stroke="#F59E0B" stroke-width="1.5" />
+              <text x="364" y="192" fill="#F59E0B" font-size="11" font-weight="800" letter-spacing="1.5">02 · WHY IT MATTERS</text>
+              <text x="364" y="217" fill="#fff" font-size="15" font-weight="600">Draws morning regulars</text>
+            </g>
+
+            <g class="float-c">
+              <rect x="340" y="274" width="260" height="78" rx="14" fill="#182E49" stroke="#10B981" stroke-width="1.5" />
+              <text x="364" y="305" fill="#10B981" font-size="11" font-weight="800" letter-spacing="1.5">03 · NEXT ACTION</text>
+              <text x="364" y="330" fill="#fff" font-size="15" font-weight="600">Lock in weekend regulars</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: THREATS & UPSIDE -->
+    <section class="slide" data-note="And it's not just defense. The same prioritized feed surfaces upside—like Sunday farmers markets, local craft fairs, and small business grants—ranked right alongside threats.">
+      <div class="bg-grid"></div>
+      <div class="split">
+        <div>
+          <div class="eyebrow reveal d1">05 / FULL VIEW</div>
+          <h2 class="reveal d2">Threats &amp; upside.<br />One feed.</h2>
+          <p class="sub reveal d3">Ranked by urgency.<br />Backed by sources.</p>
+        </div>
+        <div class="canvas-card reveal d2">
+          <svg viewBox="0 0 640 400" fill="none">
+            <!-- Header -->
+            <text x="44" y="54" fill="#E85D3F" font-size="12" font-weight="800" letter-spacing="2">THREATS</text>
+            <text x="44" y="220" fill="#10B981" font-size="12" font-weight="800" letter-spacing="2">OPPORTUNITIES</text>
+
+            <!-- Threat Bars -->
+            <rect x="44" y="72" width="552" height="44" rx="10" fill="rgba(255,255,255,0.05)" />
+            <rect x="44" y="72" width="490" height="44" rx="10" fill="rgba(232,93,63,0.28)" stroke="#E85D3F" stroke-width="1.2" class="bar-anim bar-d1" />
+            <text x="64" y="99" fill="#fff" font-size="14" font-weight="700">Da Vien Coffee · Newport Ave</text>
+            <text x="572" y="99" text-anchor="end" fill="#FCA5A5" font-size="12" font-weight="800">HIGH</text>
+
+            <rect x="44" y="130" width="552" height="44" rx="10" fill="rgba(255,255,255,0.05)" />
+            <rect x="44" y="130" width="330" height="44" rx="10" fill="rgba(245,158,11,0.22)" stroke="#F59E0B" stroke-width="1.2" class="bar-anim bar-d2" />
+            <text x="64" y="157" fill="#fff" font-size="14" font-weight="700">Dutch Bros · Tustin Ave</text>
+            <text x="572" y="157" text-anchor="end" fill="#FDE68A" font-size="12" font-weight="800">MED</text>
+
+            <!-- Opportunity Bars -->
+            <rect x="44" y="238" width="552" height="44" rx="10" fill="rgba(255,255,255,0.05)" />
+            <rect x="44" y="238" width="440" height="44" rx="10" fill="rgba(16,185,129,0.25)" stroke="#10B981" stroke-width="1.2" class="bar-anim bar-d3" />
+            <text x="64" y="265" fill="#fff" font-size="14" font-weight="700">Sunday Farmers Market</text>
+            <text x="572" y="265" text-anchor="end" fill="#A7F3D0" font-size="12" font-weight="800">MED</text>
+
+            <rect x="44" y="296" width="552" height="44" rx="10" fill="rgba(255,255,255,0.05)" />
+            <rect x="44" y="296" width="290" height="44" rx="10" fill="rgba(16,185,129,0.16)" stroke="#10B981" stroke-width="1.2" class="bar-anim bar-d4" />
+            <text x="64" y="323" fill="#fff" font-size="14" font-weight="700">CA Small Business Grants</text>
+            <text x="572" y="323" text-anchor="end" fill="#A7F3D0" font-size="12" font-weight="800">LOW</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: CLOSING -->
+    <section class="slide" data-note="Local owners don't need more noise. They need to know what changed—and what to do next. That's Home Turf. Thank you!">
+      <div class="bg-grid"></div>
+      <div class="center-stack">
+        <div class="eyebrow reveal d1">CLAUDE × TAVILY</div>
+        <h1 class="reveal d2">HOME TURF</h1>
+        <p class="sub reveal d3" style="margin-top: -12px;">Less noise. Clear action.</p>
+
+        <div class="canvas-card reveal d4" style="max-width: 780px; aspect-ratio: 16 / 6;">
+          <svg viewBox="0 0 780 280" fill="none">
+            <!-- Many noisy lines converging into 1 clear beam -->
+            <path d="M50 50 Q210 110 340 140" stroke="#8BA0B8" stroke-width="1.5" class="flow-line slow" />
+            <path d="M50 100 Q210 125 340 140" stroke="#E85D3F" stroke-width="2" class="flow-line" />
+            <path d="M50 140 L340 140" stroke="#F59E0B" stroke-width="2" class="flow-line slow" />
+            <path d="M50 180 Q210 155 340 140" stroke="#60A5FA" stroke-width="2" class="flow-line" />
+            <path d="M50 230 Q210 170 340 140" stroke="#10B981" stroke-width="1.5" class="flow-line slow" />
+
+            <!-- Prism -->
+            <polygon points="340,70 430,140 340,210" fill="#1D3552" stroke="#E85D3F" stroke-width="2.5" />
+            <circle cx="372" cy="140" r="18" stroke="#E85D3F" stroke-width="2" class="pulse-ring" />
+
+            <!-- Crisp output -->
+            <line x1="430" y1="140" x2="710" y2="140" stroke="#10B981" stroke-width="4" class="flow-line" />
+            <rect x="520" y="114" width="210" height="52" rx="26" fill="#10B981" />
+            <text x="625" y="145" text-anchor="middle" fill="#0D1B2A" font-size="16" font-weight="800">ACTIONABLE PLAN</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Speaker Script Drawer -->
+  <aside class="notes-drawer" id="notesDrawer">
+    <div class="notes-label" id="notesLabel">Speaker Script · Slide 1 / 7</div>
+    <p class="notes-text" id="notesText"></p>
+  </aside>
+
+  <!-- Bottom Controls -->
+  <footer class="hud">
+    <div class="hud-group">
+      <button class="hud-btn" id="prevBtn" title="Previous (←)">← Prev</button>
+      <button class="hud-btn" id="nextBtn" title="Next (→)">Next →</button>
+    </div>
+    <div class="dots" id="dots"></div>
+    <div class="hud-group">
+      <button class="hud-btn" id="notesBtn" title="Toggle Script (N)">Script (N)</button>
+    </div>
+  </footer>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    const dotsEl = document.getElementById('dots');
+    const progressBar = document.getElementById('progressBar');
+    const notesDrawer = document.getElementById('notesDrawer');
+    const notesLabel = document.getElementById('notesLabel');
+    const notesText = document.getElementById('notesText');
+    const notesBtn = document.getElementById('notesBtn');
+    let current = 0;
+
+    slides.forEach((_, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'nav-dot' + (idx === 0 ? ' active' : '');
+      btn.ariaLabel = `Slide ${idx + 1}`;
+      btn.onclick = () => go(idx);
+      dotsEl.appendChild(btn);
+    });
+
+    const dotBtns = [...dotsEl.querySelectorAll('.nav-dot')];
+
+    function go(index) {
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      dotBtns.forEach((d, i) => d.classList.toggle('active', i === current));
+      progressBar.style.width = `${((current + 1) / slides.length) * 100}%`;
+      notesLabel.textContent = `Speaker Script · Slide ${current + 1} / ${slides.length}`;
+      notesText.textContent = slides[current].dataset.note || '';
+    }
+
+    document.getElementById('prevBtn').onclick = () => go(current - 1);
+    document.getElementById('nextBtn').onclick = () => go(current + 1);
+    notesBtn.onclick = () => notesDrawer.classList.toggle('open');
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); go(current + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); }
+      else if (e.key.toLowerCase() === 'n') { notesDrawer.classList.toggle('open'); }
+    });
+
+    go(0);
+  </script>
+</body>
+</html>
