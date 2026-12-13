@@ -139,7 +139,7 @@ function detailHtml(c) {
       ${c.outcome ? `<p class="outcome">${isThreat ? 'Damage limited' : 'Expected upside'}: ${cite(stripOutcomeLabel(c.outcome), c.sources)}</p>` : ''}
       <div class="ev-buttons">
         <button class="btn-primary" data-act="dig">Dig deeper: research a full plan</button>
-        <form class="ask" data-act="ask"><input placeholder="Ask about this event…" name="q"><button type="submit">Ask</button></form>
+        <form class="ask" data-act="ask"><input aria-label="Ask about this event" placeholder="Ask about this event…" name="q"><button type="submit">Ask</button></form>
       </div>
     </div>`;
 }

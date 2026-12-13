@@ -4,11 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Home Turf · Battle plan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <header class="topbar">
-    <div class="brand"><a href="/dashboard">Home Turf</a> <span class="biz" id="bizName">· Battle plan</span></div>
+    <div class="brand"><a href="/turf/">Home Turf</a> <span class="biz" id="bizName">· Battle plan</span></div>
+    <nav class="nav-tabs" aria-label="Views">
+      <a href="/turf/" class="nav-tab">3D Map</a>
+      <a href="/plan" class="nav-tab active">Battle plan</a>
+      <a href="/scorecard" class="nav-tab">Scorecard</a>
+      <a href="/sources" class="nav-tab">Sources</a>
+      <a href="/dashboard" class="nav-tab">2D Feed</a>
+    </nav>
     <div class="spacer"></div>
     <span id="updated" class="meta"></span>
     <button id="runBtn" class="btn-primary">Generate full battle plan</button>
@@ -22,6 +32,11 @@
       </div>
     </div>
   </header>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/turf/">Home Turf</a><span class="sep">/</span>
+    <a href="/turf/">3D Map</a><span class="sep">/</span>
+    <span class="current">Battle plan</span>
+  </nav>
   <main class="wrap">
     <div id="err" class="error-box hidden"></div>
     <section id="feedCard" class="card hidden">
@@ -56,8 +71,7 @@
         section('Local market scorecard', renderScorecard(plan.scorecard, s)),
         `<section class="card"><h2>Headline</h2><p class="plan-headline">${cite(plan.headline || '', s)}</p>${plan.evidence_note ? `<p class="note-box">${cite(plan.evidence_note, s)}</p>` : ''}</section>`,
         section("Chains you're up against", list(plan.chains, (c) => `<li><b>${esc(c.name)}</b>${c.location ? ` · ${esc(c.location)}` : ''}<br>${cite(c.positioning || '', s)} ${citeList(c.sources, s)}</li>`)),
-        section("Where they're weak", list(plan.weaknesses, (w) => `<li><b>${esc(w.theme)}</b>: ${cite(w.detail || '', s)} ${citeList(w.sources, s)}</li>`)),
-        section('Your edge', list(plan.edge, (e) => `<li><b>${esc(e.strength)}</b>: ${cite(e.detail || '', s)} ${citeList(e.sources, s)}</li>`)),
+        `<div class="plan-grid">${section("Where they're weak", list(plan.weaknesses, (w) => `<li><b>${esc(w.theme)}</b>: ${cite(w.detail || '', s)} ${citeList(w.sources, s)}</li>`))}${section('Your edge', list(plan.edge, (e) => `<li><b>${esc(e.strength)}</b>: ${cite(e.detail || '', s)} ${citeList(e.sources, s)}</li>`))}</div>`,
         section('Moves this month', `<ol class="plan-list">${(plan.moves || []).map((m) => `<li><b>${cite(m.action || '', s)}</b> ${citeList(m.sources, s)}<br>${cite(m.why || '', s)}<div class="act-meta">Effort: ${esc(m.effort || '?')}${m.deadline ? ` · by ${esc(m.deadline)}` : ''}</div></li>`).join('') || '<li class="muted">No moves.</li>'}</ol>`),
         section('Programs to tap', list(plan.programs, (p) => `<li><b>${esc(p.name)}</b>${p.contact ? ` · Contact: ${esc(p.contact)}` : ''}<br>${cite(p.detail || '', s)} ${citeList(p.sources, s)}</li>`)),
         plan.social_posts && plan.social_posts.length ? section('Ready-to-post social copy', plan.social_posts.map((p) => `<div class="note-box" style="white-space:pre-wrap">${esc(p)}</div>`).join('')) : '',

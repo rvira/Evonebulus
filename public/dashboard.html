@@ -4,11 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Home Turf · Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <header class="topbar">
-    <div class="brand"><a href="/dashboard">Home Turf</a> <span class="biz" id="bizName"></span></div>
+    <div class="brand"><a href="/turf/">Home Turf</a> <span class="biz" id="bizName"></span></div>
+    <nav class="nav-tabs" aria-label="Views">
+      <a href="/turf/" class="nav-tab">3D Map</a>
+      <a href="/plan" class="nav-tab">Battle plan</a>
+      <a href="/scorecard" class="nav-tab">Scorecard</a>
+      <a href="/sources" class="nav-tab">Sources</a>
+      <a href="/dashboard" class="nav-tab active">2D Feed</a>
+    </nav>
     <div class="spacer"></div>
     <span id="autoSpin" class="meta hidden"><span class="spinner"></span>Checking for updates…</span>
     <span id="paused" class="paused hidden">Auto-refresh paused for today</span>
@@ -25,6 +35,11 @@
       </div>
     </div>
   </header>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/turf/">Home Turf</a><span class="sep">/</span>
+    <a href="/turf/">3D Map</a><span class="sep">/</span>
+    <span class="current">2D Feed</span>
+  </nav>
 
   <main class="wrap">
     <div id="err" class="error-box hidden"></div>

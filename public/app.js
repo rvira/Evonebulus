@@ -160,17 +160,27 @@ export function feedItem(ev) {
   return li;
 }
 
-const TREND = { up: '▲ up', down: '▼ down', flat: '→ flat', unknown: '' };
+const TREND = { up: '▲ Trending up', down: '▼ Trending down', flat: '→ Stable', unknown: '' };
 
 export function renderScorecard(scorecard, sources) {
   if (!scorecard || !scorecard.length) return '<p class="muted">No scorecard yet.</p>';
+  const srcMap = new Map((sources || []).map((s) => [s.n, s]));
   return `<div class="tiles">${scorecard.map((m) => {
     const na = m.available === false;
-    return `<div class="tile ${na ? 'na' : ''}">
-      <div class="tile-metric">${esc(m.metric)}</div>
+    const refs = (m.sources || []).map((n) => srcMap.get(n)).filter(Boolean);
+    const detailHtml = na
+      ? '<div class="tile-detail">Not indexable on the public web (requires private or point-of-sale access).</div>'
+      : refs.length
+        ? `<div class="tile-detail">${refs.map((s) => `<a class="tile-src" href="${esc(s.url)}" target="_blank" rel="noopener">↗ ${esc(hostOf(s.url) || s.title || 'Source')}${s.title ? ` — ${esc(s.title)}` : ''}</a>`).join('')}</div>`
+        : '';
+    return `<article class="tile ${na ? 'na' : ''}">
+      <div class="tile-head">
+        <div class="tile-metric">${esc(m.metric)}</div>
+        <div class="tile-meta">${TREND[m.trend] ? `<span class="trend-${esc(m.trend)}">${TREND[m.trend]}</span> · ` : ''}confidence: ${esc(m.confidence || 'n/a')}</div>
+      </div>
       <div class="tile-value">${na ? 'Not available' : cite(m.value, sources)}</div>
-      <div class="tile-meta">${TREND[m.trend] ? `<span class="trend trend-${esc(m.trend)}">${TREND[m.trend]}</span> · ` : ''}confidence ${esc(m.confidence || 'n/a')} ${citeList(m.sources, sources)}</div>
-    </div>`;
+      ${detailHtml}
+    </article>`;
   }).join('')}</div>`;
 }
 
