@@ -23,6 +23,77 @@ See [`SPEC.md`](SPEC.md) (source of truth) and [`CONTEXT.md`](CONTEXT.md).
 2. **Prioritize (`Claude`):** Classifies each signal as a threat or opportunity, scores urgency, and links evidence.
 3. **Act (`Owner`):** Displays signals on the 3D map and feed with concrete, cited next actions.
 
+## System Architecture
+
+One rule shaped the design: **use an agent only when the next search depends on the last result and a person is waiting.** Everything frequent, scheduled or budget-sensitive runs as a fixed pipeline. Both paths share one Claude tool loop and one tool registry, so there is a single runtime to build and test.
+
+```mermaid
+flowchart LR
+    subgraph Triggers
+        T1["Owner clicks<br/>Generate battle plan"]
+        T2["Owner clicks<br/>Dig deeper / Ask"]
+        T3["Refresh button<br/>(full)"]
+        T4["5-min browser timer<br/>(light, visible tab only)"]
+        T5["Vercel Cron<br/>daily 6 AM PT"]
+    end
+
+    subgraph Agents["Agents: Claude picks its own tools"]
+        A2["A2 Scout<br/>≤12 tool calls · ~90 s"]
+        A3["A3 Responder<br/>≤6 tool calls · ~45 s"]
+        LOOP(["Shared tool loop<br/>lib/agent.js"])
+    end
+
+    subgraph Pipelines["Pipelines: fixed budget, no tool choice"]
+        COL["Collector<br/>query planner + parallel Tavily<br/>+ URL dedupe"]
+        A1["A1 Analyst<br/>one forced-tool Claude call<br/>submit_assessment"]
+    end
+
+    TOOLS[["Tool registry<br/>tavily_search · tavily_extract<br/>kb_lookup · get_profile · get_event"]]
+    STORE[("Upstash Redis<br/>seed-file fallback")]
+
+    T1 --> A2 --> LOOP
+    T2 --> A3 --> LOOP
+    LOOP <--> TOOLS
+    T3 --> COL
+    T4 --> COL
+    T5 --> COL
+    COL -->|new URLs only| A1
+    LOOP -->|cited plan / brief| STORE
+    A1 -->|labels, actions, health| STORE
+    STORE --> UI["3D map + priority feed"]
+```
+
+**How the shared loop works** (`lib/agent.js`)
+1. Claude gets the goal, the tool schemas and the confirmed business profile.
+2. Every `tool_use` block in a turn runs **in parallel**. Each new URL joins a numbered source list, and results are trimmed to about 3k characters before Claude sees them.
+3. When the call budget or deadline is close, the loop **forces `tool_choice` to the final submit tool**, so a cited answer always comes back instead of a timeout.
+4. A failed Tavily call comes back as `{ error }`. The agent works around it and the run continues.
+
+**Why the split matters for cost**
+
+| Path | Runs when | Tavily per run | Claude calls |
+|------|-----------|----------------|--------------|
+| A2 Scout (agent) | Owner asks for a battle plan | ~6 to 12 | loop, ≤12 tool calls |
+| A3 Responder (agent) | Owner opens one event | ~3 to 6 | loop, ≤6 tool calls |
+| P3 Full refresh (pipeline) | First visit or refresh button | 4 to 6 advanced | 1 (Analyst) |
+| P4 Light refresh (pipeline) | Every 5 min, visible tab only | 2 basic, rotating topics | 0 or 1 (skipped when nothing is new) |
+
+A naive design that ran a full refresh every 5 minutes would burn **96 to 144 Tavily credits per logged-in hour**. The light refresh is designed to use **about 24**. Three guards keep it there: a 4.5-minute server cache so two tabs never double-charge, a 2-minute manual cooldown, and a 300-search daily cap per business.
+
+**Guardrails on every worker:** hard call and time limits, citations required for every claim, `tavily_extract` only accepts URLs that appeared in earlier results, and the UI says plainly what Tavily can't reach (see Limits below).
+
+## Team
+
+Built in about three hours by a five-person team at the Claude Community × Tavily Build Day, Irvine, 12 Dec 2026 (Main Street track).
+
+| Who | Role |
+|-----|------|
+| **Rishabh Vira** | Product owner and co-builder. Proposed the agent-loop architecture, made the product decisions marked **(PO)** in `SPEC.md`, owns this repo and the Vercel production deploy (map landing route with route tests, unified styling across the secondary pages), and made this README and the pitch deck. |
+| Winston Ta | Backend: agent loop, Analyst, collector, refresh pipelines, API routes, tests |
+| Joy Zhang | 3D MapLibre / deck.gl neighborhood map and scripted demo mode |
+| Jeongwoo | React + Three.js scene, store and overlay panels |
+| David Qiao | Initial spec draft |
+
 ## Run locally
 Requires Node 20.6+.
 ```bash
