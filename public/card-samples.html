@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home Turf · Card UI Samples</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink-950: #07080d;
+      --ink-900: #0b0d14;
+      --ink-850: #11141c;
+      --ink-800: #1a1e28;
+      --ink-50: #eef0f5;
+      --ink-300: #a3a9b8;
+      --ink-400: #7a8296;
+      --amber: #e8a33d;
+      --threat: #e5484d;
+      --opp: #4cc38a;
+      --line: rgba(238, 240, 245, 0.09);
+      --line-strong: rgba(238, 240, 245, 0.16);
+      --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--ink-950);
+      color: var(--ink-50);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      padding: 28px 24px 80px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .shell { max-width: 1060px; margin: 0 auto; }
+    .head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--line); margin-bottom: 24px;
+    }
+    .head h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+    .head p { font-size: 13px; color: var(--ink-400); margin-top: 2px; }
+    .switcher {
+      display: inline-flex; gap: 4px; padding: 4px; border-radius: 10px;
+      background: var(--ink-850); border: 1px solid var(--line);
+    }
+    .sw-btn {
+      border: none; background: transparent; color: var(--ink-400); font: inherit;
+      font-size: 12px; font-weight: 600; padding: 7px 14px; border-radius: 7px; cursor: pointer;
+    }
+    .sw-btn.active { background: var(--ink-50); color: var(--ink-950); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .panel-meta {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 18px; font-size: 13px; color: var(--ink-400);
+    }
+    .panel-meta strong { color: var(--ink-50); }
+
+    /* ================= SAMPLE 1: ARCHITECTURAL HAIRLINE CARDS ================= */
+    .s1-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .s1-card {
+      background: var(--ink-850);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .s1-card:hover { border-color: var(--line-strong); background: #141822; }
+    .s1-card.accent-opp { border-left: 2px solid var(--opp); }
+    .s1-card.accent-threat { border-left: 2px solid var(--threat); }
+    .s1-card.accent-amber { border-left: 2px solid var(--amber); }
+    .s1-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .s1-title { font-size: 13px; font-weight: 600; color: var(--ink-300); }
+    .s1-tag {
+      font-family: var(--font-mono); font-size: 11px; padding: 2px 8px; border-radius: 5px;
+      background: rgba(238,240,245,0.05); color: var(--ink-300); border: 1px solid var(--line);
+    }
+    .s1-tag.up { color: var(--opp); border-color: rgba(76,195,138,0.28); background: rgba(76,195,138,0.08); }
+    .s1-tag.dn { color: var(--threat); border-color: rgba(229,72,77,0.28); background: rgba(229,72,77,0.08); }
+    .s1-kpi { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink-50); line-height: 1.25; }
+    .s1-desc { font-size: 13px; color: var(--ink-300); line-height: 1.5; }
+    .s1-foot {
+      margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line);
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    }
+    .src-chip {
+      font-family: var(--font-mono); font-size: 11px; color: var(--ink-300);
+      background: var(--ink-900); border: 1px solid var(--line); border-radius: 6px;
+      padding: 3px 8px; text-decoration: none;
+    }
+    .src-chip:hover { border-color: var(--amber); color: var(--amber); }
+
+    /* ================= SAMPLE 2: MODULAR SPLIT-PANE CARDS ================= */
+    .s2-stack { display: flex; flex-direction: column; gap: 12px; }
+    .s2-card {
+      background: var(--ink-850);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      overflow: hidden;
+      transition: border-color 0.15s ease;
+    }
+    .s2-card:hover { border-color: var(--line-strong); }
+    .s2-left {
+      padding: 18px 20px;
+      background: var(--ink-900);
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .s2-metric { font-size: 12px; font-weight: 600; color: var(--ink-400); }
+    .s2-num { font-size: 24px; font-weight: 700; letter-spacing: -0.025em; color: var(--ink-50); }
+    .s2-status { font-family: var(--font-mono); font-size: 11px; }
+    .s2-status.up { color: var(--opp); }
+    .s2-status.dn { color: var(--threat); }
+    .s2-right {
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .s2-summary { font-size: 14px; color: var(--ink-300); line-height: 1.55; }
+    .s2-summary strong { color: var(--ink-50); font-weight: 600; }
+    .s2-sources { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* ================= SAMPLE 3: RECESSED EVIDENCE / ACCORDION CARDS ================= */
+    .s3-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .s3-card {
+      background: var(--ink-850);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .s3-summary {
+      width: 100%; background: transparent; border: none; color: inherit; font: inherit;
+      padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      cursor: pointer; text-align: left;
+    }
+    .s3-summary:hover { background: rgba(238,240,245,0.03); }
+    .s3-left { display: flex; flex-direction: column; gap: 3px; }
+    .s3-k { font-size: 12px; color: var(--ink-400); font-weight: 500; }
+    .s3-v { font-size: 16px; font-weight: 600; color: var(--ink-50); }
+    .s3-right { display: flex; align-items: center; gap: 10px; flex: none; }
+    .s3-chev { font-family: var(--font-mono); font-size: 12px; color: var(--ink-400); transition: transform 0.2s; }
+    .s3-card.open .s3-chev { transform: rotate(180deg); color: var(--amber); }
+    .s3-well {
+      display: none;
+      background: var(--ink-900);
+      border-top: 1px solid var(--line);
+      padding: 14px 20px;
+      font-size: 13px;
+      color: var(--ink-300);
+    }
+    .s3-card.open .s3-well { display: block; }
+    .s3-well-meta {
+      margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      font-family: var(--font-mono); font-size: 11px; color: var(--ink-400);
+    }
+
+    @media (max-width: 760px) {
+      .s1-grid, .s2-card { grid-template-columns: 1fr; }
+      .s2-left { border-right: none; border-bottom: 1px solid var(--line); }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="head">
+      <div>
+        <h1>Home Turf · Card-Wise UI Samples</h1>
+        <p>Three card architectures for Scorecard, Battle Plan &amp; Feed — pick one and I'll roll it out across the app.</p>
+      </div>
+      <div class="switcher" role="tablist">
+        <button class="sw-btn active" data-t="1">1 · Architectural Hairline</button>
+        <button class="sw-btn" data-t="2">2 · Split-Pane Brief</button>
+        <button class="sw-btn" data-t="3">3 · Expandable Intel</button>
+      </div>
+    </header>
+
+    <!-- SAMPLE 1 -->
+    <section class="panel active" id="p-1">
+      <div class="panel-meta">
+        <span><strong>Sample 1 — Architectural Hairline Cards</strong> · Scannable headline separated from supporting detail + source chips</span>
+        <span>Best for: Scorecard &amp; Battle Plan</span>
+      </div>
+      <div class="s1-grid">
+        <article class="s1-card accent-opp">
+          <div class="s1-top">
+            <span class="s1-title">Review momentum</span>
+            <span class="s1-tag up">▲ Leading · high conf</span>
+          </div>
+          <div class="s1-kpi">1,768 Yelp reviews</div>
+          <p class="s1-desc">Outpaces Starbucks Edinger (159) and Tustin Ave (362) by nearly 5×, giving Kéan strong organic proof.</p>
+          <div class="s1-foot">
+            <a class="src-chip" href="#">↗ yelp.com · Kéan Coffee</a>
+            <a class="src-chip" href="#">↗ yelp.com · Starbucks Tustin</a>
+          </div>
+        </article>
+
+        <article class="s1-card accent-threat">
+          <div class="s1-top">
+            <span class="s1-title">Competitor activity</span>
+            <span class="s1-tag dn">▼ High watch · med conf</span>
+          </div>
+          <div class="s1-kpi">2 new cafés nearby</div>
+          <p class="s1-desc">Da Vien Coffee opened Nov 21 on Newport Ave (same street); Dutch Bros opening at 1819 N. Tustin Ave.</p>
+          <div class="s1-foot">
+            <a class="src-chip" href="#">↗ instagram.com · Da Vien</a>
+            <a class="src-chip" href="#">↗ tustin.gov · Permits</a>
+          </div>
+        </article>
+
+        <article class="s1-card accent-amber">
+          <div class="s1-top">
+            <span class="s1-title">Customer base movement</span>
+            <span class="s1-tag">→ Mixed · med conf</span>
+          </div>
+          <div class="s1-kpi">338 new units at Tustin Legacy</div>
+          <p class="s1-desc">City population dipped -1.4% (2020–2024), offset by new residential density under construction nearby.</p>
+          <div class="s1-foot">
+            <a class="src-chip" href="#">↗ census.gov · QuickFacts</a>
+            <a class="src-chip" href="#">↗ tustinca.org · Legacy</a>
+          </div>
+        </article>
+
+        <article class="s1-card">
+          <div class="s1-top">
+            <span class="s1-title">Foot-traffic drivers</span>
+            <span class="s1-tag up">▲ Active · high conf</span>
+          </div>
+          <div class="s1-kpi">2 recurring local events</div>
+          <p class="s1-desc">District Farmers Market runs every Sunday (9 AM–1 PM); Patchwork Show craft fair brings weekend crowds.</p>
+          <div class="s1-foot">
+            <a class="src-chip" href="#">↗ districttustin.com</a>
+            <a class="src-chip" href="#">↗ dearhandmade.com</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SAMPLE 2 -->
+    <section class="panel" id="p-2">
+      <div class="panel-meta">
+        <span><strong>Sample 2 — Modular Split-Pane Brief</strong> · Left KPI rail + Right context &amp; citations</span>
+        <span>Best for: Executive scan &amp; Battle Plan moves</span>
+      </div>
+      <div class="s2-stack">
+        <article class="s2-card">
+          <div class="s2-left">
+            <div>
+              <div class="s2-metric">Review momentum</div>
+              <div class="s2-num">1,768 reviews</div>
+            </div>
+            <div class="s2-status up">▲ Trending up · High confidence</div>
+          </div>
+          <div class="s2-right">
+            <p class="s2-summary"><strong>Strongest local proof on Newport Ave.</strong> Kéan Coffee holds 1,768 Yelp reviews compared to 159 at Starbucks Edinger and 362 at Tustin Ave.</p>
+            <div class="s2-sources">
+              <a class="src-chip" href="#">↗ yelp.com · Kéan Coffee Tustin</a>
+              <a class="src-chip" href="#">↗ yelp.com · Starbucks Edinger</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="s2-card">
+          <div class="s2-left">
+            <div>
+              <div class="s2-metric">Competitor activity</div>
+              <div class="s2-num">2 openings</div>
+            </div>
+            <div class="s2-status dn">▼ Pressure rising · Med confidence</div>
+          </div>
+          <div class="s2-right">
+            <p class="s2-summary"><strong>Direct same-street newcomer.</strong> Da Vien Coffee opened on Newport Ave on Nov 21; Dutch Bros is opening nearby at 1819 N. Tustin Ave.</p>
+            <div class="s2-sources">
+              <a class="src-chip" href="#">↗ instagram.com · Da Vien Opening</a>
+              <a class="src-chip" href="#">↗ ocregister.com · Tustin Permits</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="s2-card">
+          <div class="s2-left">
+            <div>
+              <div class="s2-metric">Foot-traffic drivers</div>
+              <div class="s2-num">2 events / wk</div>
+            </div>
+            <div class="s2-status up">▲ Opportunity · High confidence</div>
+          </div>
+          <div class="s2-right">
+            <p class="s2-summary"><strong>Weekend walk-in upside.</strong> The District Farmers Market (Sundays 9–1) and Patchwork Show craft fair bring steady foot traffic to Old Town.</p>
+            <div class="s2-sources">
+              <a class="src-chip" href="#">↗ districttustin.com · Market</a>
+              <a class="src-chip" href="#">↗ patchworkshow.com · Tustin</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SAMPLE 3 -->
+    <section class="panel" id="p-3">
+      <div class="panel-meta">
+        <span><strong>Sample 3 — Expandable Intel Cards</strong> · Ultra-clean summary rows with click-to-inspect evidence well</span>
+        <span>Best for: Dense lists, Battle Plan &amp; Sources (click any card)</span>
+      </div>
+      <div class="s3-grid">
+        <div class="s3-card open">
+          <button class="s3-summary" type="button">
+            <div class="s3-left">
+              <span class="s3-k">Competitor activity</span>
+              <span class="s3-v">2 new openings — Da Vien Coffee (Newport Ave) &amp; Dutch Bros</span>
+            </div>
+            <div class="s3-right">
+              <span class="s1-tag dn">▼ High watch</span>
+              <span class="s3-chev">▾</span>
+            </div>
+          </button>
+          <div class="s3-well">
+            Da Vien Coffee announced its Tustin grand opening on Nov 21 at 13942 Newport Ave, Suite E (same street as Kéan), alongside a new Dutch Bros at 1819 N. Tustin Ave.
+            <div class="s3-well-meta">
+              <span>Confidence: med</span>
+              <a class="src-chip" href="#">↗ instagram.com · Da Vien</a>
+              <a class="src-chip" href="#">↗ ocregister.com · Dutch Bros</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="s3-card">
+          <button class="s3-summary" type="button">
+            <div class="s3-left">
+              <span class="s3-k">Review momentum</span>
+              <span class="s3-v">1,768 Yelp reviews — 5× ahead of nearby chain locations</span>
+            </div>
+            <div class="s3-right">
+              <span class="s1-tag up">▲ Leading</span>
+              <span class="s3-chev">▾</span>
+            </div>
+          </button>
+          <div class="s3-well">
+            Kéan Coffee leads local review volume (1,768) vs. Starbucks Edinger (159) and Tustin Ave (362).
+            <div class="s3-well-meta">
+              <span>Confidence: high</span>
+              <a class="src-chip" href="#">↗ yelp.com · Kéan Coffee</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="s3-card">
+          <button class="s3-summary" type="button">
+            <div class="s3-left">
+              <span class="s3-k">Foot-traffic drivers</span>
+              <span class="s3-v">Sunday Farmers Market &amp; Patchwork Show craft fair</span>
+            </div>
+            <div class="s3-right">
+              <span class="s1-tag up">▲ Active</span>
+              <span class="s3-chev">▾</span>
+            </div>
+          </button>
+          <div class="s3-well">
+            Weekly Sunday market (9 AM–1 PM) and seasonal craft fair drive predictable weekend foot traffic nearby.
+            <div class="s3-well-meta">
+              <span>Confidence: high</span>
+              <a class="src-chip" href="#">↗ districttustin.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const btns = [...document.querySelectorAll('.sw-btn')];
+    const panels = [...document.querySelectorAll('.panel')];
+    btns.forEach((b) => b.addEventListener('click', () => {
+      btns.forEach((x) => x.classList.toggle('active', x === b));
+      panels.forEach((p) => p.classList.toggle('active', p.id === 'p-' + b.dataset.t));
+    }));
+    document.querySelectorAll('.s3-summary').forEach((btn) => {
+      btn.addEventListener('click', () => btn.closest('.s3-card').classList.toggle('open'));
+    });
+  </script>
+</body>
+</html>
