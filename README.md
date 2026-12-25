@@ -4,6 +4,12 @@ Chains have marketing teams; local shops have **Home Turf**. An Orange County re
 
 See [`SPEC.md`](SPEC.md) (source of truth) and [`CONTEXT.md`](CONTEXT.md).
 
+## Product Showcase Video
+
+[![Watch Home Turf showcase video on YouTube](https://img.youtube.com/vi/Eime85L-Kvs/hqdefault.jpg)](https://youtu.be/Eime85L-Kvs)
+
+> **[Watch on YouTube](https://youtu.be/Eime85L-Kvs)**
+
 ## Screenshots
 
 | 3D Neighborhood Map (`/turf/`) | Signal Detail & Action Plan |
