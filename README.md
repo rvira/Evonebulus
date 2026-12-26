@@ -10,12 +10,6 @@ See [`SPEC.md`](SPEC.md) (source of truth) and [`CONTEXT.md`](CONTEXT.md).
 
 > **[Watch on YouTube](https://youtu.be/Eime85L-Kvs)**
 
-## Screenshots
-
-| 3D Neighborhood Map (`/turf/`) | Signal Detail & Action Plan |
-|---|---|
-| ![Home Turf 3D Neighborhood Map](docs/screenshots/map-view.png) | ![Home Turf Signal Detail and Action Plan](docs/screenshots/signal-detail.png) |
-
 ## Features
 - **3D Neighborhood Map (`/turf/`):** Anchors threats and opportunities to real streets around the business with relevance scored pins and proximity context.
 - **Prioritized Feed (Threats & Upside):** Ranks competitor openings, local markets, community events, and grants in one view, each linked back to its source URLs.
